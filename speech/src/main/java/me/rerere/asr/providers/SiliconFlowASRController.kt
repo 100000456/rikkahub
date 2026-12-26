@@ -164,8 +164,6 @@ class SiliconFlowASRController(
     }
 
     private suspend fun transcribeAudio(pcmData: ByteArray) {
-        val durationMs = System.currentTimeMillis() - recordingStartTime
-
         withContext(Dispatchers.IO) {
             try {
                 val wavData = pcmToWav(pcmData, provider.sampleRate)
@@ -226,9 +224,7 @@ class SiliconFlowASRController(
                         it.copy(
                             transcript = text,
                             status = ASRStatus.Idle,
-                            errorMessage = null,
-                            audioFilePath = audioFile.absolutePath,
-                            durationMs = durationMs
+                            errorMessage = null
                         )
                     }
                     onTranscriptChange?.invoke(text)
@@ -236,9 +232,7 @@ class SiliconFlowASRController(
                     _state.update {
                         it.copy(
                             status = ASRStatus.Idle,
-                            errorMessage = null,
-                            audioFilePath = audioFile.absolutePath,
-                            durationMs = durationMs
+                            errorMessage = null
                         )
                     }
                 }

@@ -250,8 +250,6 @@ class ChatCompletionsAPI(
                 buildMessages(
                     messages = messages,
                     includeHistoryReasoning = providerSetting.includeHistoryReasoning || isDeepSeekDialect,
-                    includeOpenRouterReasoningDetails = isOpenRouter,
-                    includeHistoryReasoning = providerSetting.includeHistoryReasoning,
                     reasoningReplayFormat = when (host) {
                         "openrouter.ai" -> ReasoningReplayFormat.OPENROUTER_DETAILS
                         "api.mistral.ai" -> ReasoningReplayFormat.MISTRAL_THINKING_CHUNK
@@ -530,7 +528,6 @@ class ChatCompletionsAPI(
                         contentParts = contentBuffer,
                         tools = group.tools,
                         reasoningPart = reasoningPart,
-                        includeOpenRouterReasoningDetails = includeOpenRouterReasoningDetails,
                         replayEmptyReasoningWithTools = replayEmptyReasoningWithTools,
                         reasoningReplayFormat = reasoningReplayFormat,
                     )?.let { assistantMessage ->
@@ -557,7 +554,6 @@ class ChatCompletionsAPI(
                 contentParts = contentBuffer,
                 tools = emptyList(),
                 reasoningPart = reasoningPart,
-                includeOpenRouterReasoningDetails = includeOpenRouterReasoningDetails,
                 replayEmptyReasoningWithTools = replayEmptyReasoningWithTools,
                 reasoningReplayFormat = reasoningReplayFormat,
             )?.let { assistantMessage ->
@@ -570,7 +566,6 @@ class ChatCompletionsAPI(
         contentParts: List<UIMessagePart>,
         tools: List<UIMessagePart.Tool>,
         reasoningPart: UIMessagePart.Reasoning?,
-        includeOpenRouterReasoningDetails: Boolean,
         replayEmptyReasoningWithTools: Boolean,
         reasoningReplayFormat: ReasoningReplayFormat,
     ): JsonObject? {

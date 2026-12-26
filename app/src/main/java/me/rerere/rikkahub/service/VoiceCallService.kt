@@ -646,7 +646,7 @@ class VoiceCallService : Service(), KoinComponent {
         return NotificationCompat.Builder(this, VOICE_CALL_NOTIFICATION_CHANNEL_ID)
             .setContentTitle("语音通话")
             .setContentText(contentText)
-            .setSmallIcon(R.drawable.small_icon)
+            .setSmallIcon(R.drawable.ic_stat_rikkahub)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setContentIntent(contentIntent)

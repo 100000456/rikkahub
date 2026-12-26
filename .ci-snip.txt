@@ -1,669 +1,362 @@
-=== toast package files ===
-./ui/src/main/java/me/rerere/ui/toast/Toaster.kt
-./ui/src/main/java/me/rerere/ui/toast/ToasterState.kt
---- ./ui/src/main/java/me/rerere/ui/toast/Toaster.kt ---
-package me.rerere.ui.toast
-
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInVertically
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.rememberDraggableState
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
-import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.Alert02
-import me.rerere.hugeicons.stroke.AlertCircle
-import me.rerere.hugeicons.stroke.CheckmarkCircle02
-import me.rerere.hugeicons.stroke.InformationCircle
-import kotlin.math.abs
-import kotlin.math.sign
-
-/**
- * 直接画在调用处的布局里，不开新窗口，toast 以外的区域不拦截触摸。
- * 需要放在页面内容之上（例如根 Box 的最后一个子节点）。
- */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun Toaster(
-    state: ToasterState,
-    modifier: Modifier = Modifier,
+=== branches ===
+bb4600ee6d6658b1eba92ef4118c58f69c46f2f1	refs/heads/feat/context-limit
+be60da6fec69ac2398979e4f971c9f9ff61df63b	refs/heads/master
+fa3a00bcfcae4588fda0e85f23f56c19ae9c88e5	refs/heads/merge-341
+4eb88b5eb3568dd19bf4f9f885afaafd4f4eaffb	refs/heads/refactor/ai-stream
+9255f413b40f2338ff09686739f3679d18bf6110	refs/heads/refactor/chat-service
+=== RouteActivity toast grep ===
+64:import me.rerere.ui.toast.Toaster
+65:import me.rerere.ui.toast.rememberToasterState
+90:import me.rerere.rikkahub.ui.context.LocalToaster
+162:import me.rerere.rikkahub.ui.theme.LocalDarkMode
+316:        val toastState = rememberToasterState()
+378:                LocalToaster provides toastState,
+382:                Toaster(
+383:                    state = toastState,
+=== ChatService 120-260 ===
+    private val appEventBus: AppEventBus,
+    private val settingsStore: SettingsStore,
+    private val conversationRepo: ConversationRepository,
+    private val requestFactory: ChatRequestFactory,
+    private val memoryConsolidationScheduler: MemoryConsolidationScheduler,
+    private val translationHandler: TranslationHandler,
+    private val metaGenerator: ConversationMetaGenerator,
+    val mcpManager: McpManager,
+    private val filesManager: FilesManager,
+    private val folderRepository: FolderRepository,
+    private val backgroundShellManager: BackgroundShellManager,
+    private val draftStore: ChatDraftStore,
 ) {
-    val motionScheme = MaterialTheme.motionScheme
-    Column(
-        modifier = modifier
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .widthIn(max = 480.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        // 新的 toast 在最上面
-        state.items.asReversed().forEach { item ->
-            key(item.id) {
-                LaunchedEffect(item) {
-                    snapshotFlow { item.visibleState.isIdle && !item.visibleState.currentState }.first { it }
-                    state.remove(item)
-                }
-                AnimatedVisibility(
-                    visibleState = item.visibleState,
-                    enter = slideInVertically(motionScheme.defaultSpatialSpec()) { -it } +
-                        expandVertically(motionScheme.defaultSpatialSpec(), expandFrom = Alignment.Top) +
-                        fadeIn(motionScheme.defaultEffectsSpec()),
-                    exit = shrinkVertically(motionScheme.fastSpatialSpec(), shrinkTowards = Alignment.Top) +
-                        scaleOut(motionScheme.fastEffectsSpec(), targetScale = 0.9f) +
-                        fadeOut(motionScheme.fastEffectsSpec()),
-                ) {
-                    ToastContent(
-                        item = item,
-                        onDismiss = { state.dismiss(item) },
-                        modifier = Modifier.padding(vertical = 4.dp),
-                    )
-                }
+    /** 一次 agent 运行发给模型的消息，和回复要写进的节点 */
+    private class ReplyTarget(val history: List<UIMessage>, val nodeId: Uuid) {
+        /** 接着已有的助手消息写时是它的 id，新开回复时为空 */
+        val continuedMessageId: Uuid? get() = history.lastOrNull()?.takeIf { it.role == MessageRole.ASSISTANT }?.id
+    }
+
+    private fun replyTargetOf(conversation: Conversation, regenerateNodeId: Uuid?): ReplyTarget {
+        val nodes = conversation.messageNodes
+        val history = if (regenerateNodeId != null) {
+            val index = nodes.indexOfFirst { it.id == regenerateNodeId }
+            check(index != -1) { "Message node $regenerateNodeId not found" }
+            conversation.currentMessages.take(index)
+        } else {
+            conversation.currentMessages
+        }
+        val nodeId = when {
+            history.lastOrNull()?.role == MessageRole.ASSISTANT -> nodes[history.lastIndex].id
+            regenerateNodeId != null -> regenerateNodeId
+            else -> Uuid.random()
+        }
+        return ReplyTarget(history, nodeId)
+    }
+
+    /** 一轮生成的结果 */
+    private sealed interface TurnResult {
+        data class Finished(val reason: AgentFinishReason) : TurnResult
+
+        /** 没能完成：错误已经报告给用户，消息队列也已暂停 */
+        data object Failed : TurnResult
+    }
+
+    private val conversationStore = object : ConversationStore {
+        override suspend fun prepareWrite(): (Conversation) -> Conversation {
+            // 会话落库即视为开始，此时把助手的配置固定到会话上
+            val settings = settingsStore.awaitLoaded()
+            return { it.bindConfig(settings).fillModelSnapshots(settings) }
+        }
+
+        override suspend fun write(previous: Conversation?, current: Conversation) {
+            if (previous == null && !conversationRepo.existsConversationById(current.id)) {
+                conversationRepo.insertConversation(current)
+            } else {
+                conversationRepo.updateConversation(current)
+            }
+            if (previous != null && previous.messageNodes !== current.messageNodes) {
+                withContext(Dispatchers.IO) { deleteUnreferencedFiles(previous, current) }
+                val currentNodeIds = current.messageNodes.mapTo(HashSet()) { it.id }
+                val removedNodeIds = previous.messageNodes.map { it.id }.filterNot { it in currentNodeIds }
+                if (removedNodeIds.isNotEmpty()) conversationRepo.deleteNodeFavorites(current.id, removedNodeIds)
             }
         }
     }
-}
 
-@Composable
-private fun ToastContent(
-    item: ToastItem,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = toastColors(item.type)
-    val scope = rememberCoroutineScope()
-    val offsetX = remember { Animatable(0f) }
-    var width by remember { mutableIntStateOf(0) }
-    val draggableState = rememberDraggableState { delta ->
-        scope.launch { offsetX.snapTo(offsetX.value + delta) }
-    }
-
-    Surface(
-        onClick = onDismiss,
-        shape = RoundedCornerShape(24.dp),
-        color = colors.container,
-        contentColor = colors.content,
-        shadowElevation = 6.dp,
-        modifier = modifier
-            .onSizeChanged { width = it.width }
-            .graphicsLayer {
-                translationX = offsetX.value
-                alpha = 1f - (abs(offsetX.value) / width.coerceAtLeast(1)).coerceIn(0f, 1f)
-            }
-            // 左右滑动关闭
-            .draggable(
-                state = draggableState,
-                orientation = Orientation.Horizontal,
-                onDragStopped = { velocity ->
-                    if (abs(offsetX.value) > width / 3f || abs(velocity) > 1500f) {
-                        val direction = if (offsetX.value != 0f) sign(offsetX.value) else sign(velocity)
-                        offsetX.animateTo(direction * width)
-                        onDismiss()
-                    } else {
-                        offsetX.animateTo(0f)
-                    }
-                },
-            )
-            .semantics { liveRegion = LiveRegionMode.Polite },
-    ) {
-        Row(
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .padding(
-                    start = if (colors.icon != null) 14.dp else 20.dp,
-                    end = 20.dp,
-                    top = 12.dp,
-                    bottom = 12.dp,
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            if (colors.icon != null) {
-                Icon(
-                    imageVector = colors.icon,
-                    contentDescription = null,
-                    tint = colors.iconTint,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-            Text(
-                text = item.message,
-                style = MaterialTheme.typography.bodyMedium,
-                maxLines = 5,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-}
-
-private data class ToastColors(
-    val container: Color,
-    val content: Color,
-    val icon: ImageVector?,
-    val iconTint: Color,
-)
-
-@Composable
-private fun toastColors(type: ToastType): ToastColors {
-    val scheme = MaterialTheme.colorScheme
-    return when (type) {
-        ToastType.Normal -> ToastColors(scheme.inverseSurface, scheme.inverseOnSurface, null, Color.Unspecified)
-        ToastType.Success -> ToastColors(
-            scheme.primaryContainer, scheme.onPrimaryContainer, HugeIcons.CheckmarkCircle02, scheme.primary
-        )
-
-        ToastType.Info -> ToastColors(
-            scheme.secondaryContainer, scheme.onSecondaryContainer, HugeIcons.InformationCircle, scheme.secondary
-        )
-
-        ToastType.Warning -> ToastColors(
-            scheme.tertiaryContainer, scheme.onTertiaryContainer, HugeIcons.Alert02, scheme.tertiary
-        )
-
-        ToastType.Error -> ToastColors(
-            scheme.errorContainer, scheme.onErrorContainer, HugeIcons.AlertCircle, scheme.error
-        )
-    }
-}
---- ./ui/src/main/java/me/rerere/ui/toast/ToasterState.kt ---
-package me.rerere.ui.toast
-
-import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import java.util.concurrent.atomic.AtomicLong
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
-
-enum class ToastType {
-    Normal,
-    Success,
-    Info,
-    Warning,
-    Error,
-}
-
-@Stable
-class ToasterState internal constructor(
-    private val scope: CoroutineScope,
-    private val maxVisibleToasts: Int,
-) {
-    private val nextId = AtomicLong()
-
-    internal val items = mutableStateListOf<ToastItem>()
-
-    fun show(
-        message: String,
-        type: ToastType = ToastType.Normal,
-        duration: Duration = DefaultDuration,
-    ) {
-        enqueue(message, type, duration)
-    }
-
-    /** 显示一条进行中的提示（如「正在保存」），不会自动消失，操作结束后调用返回句柄的 [ToastHandle.dismiss] 收起。 */
-    fun showProgress(message: String): ToastHandle {
-        return ToastHandle(this, enqueue(message, ToastType.Normal, Duration.INFINITE))
-    }
-
-    private fun enqueue(message: String, type: ToastType, duration: Duration): ToastItem {
-        val item = ToastItem(id = nextId.getAndIncrement(), message = message, type = type)
-        items.add(item)
-        // 超出可见数量时让最早的先退出
-        items.filter { it.visibleState.targetState }
-            .dropLast(maxVisibleToasts)
-            .forEach { dismiss(it) }
-        item.job = scope.launch {
-            delay(duration)
-            dismiss(item)
-        }
-        return item
-    }
-
-    internal fun dismiss(item: ToastItem) {
-        item.job?.cancel()
-        item.visibleState.targetState = false
-    }
-
-    internal fun remove(item: ToastItem) {
-        items.remove(item)
-    }
-
-    companion object {
-        val DefaultDuration = 4.seconds
-    }
-}
-
-/** [ToasterState.showProgress] 返回的句柄，用来在操作结束后收起这条提示。 */
-class ToastHandle internal constructor(
-    private val state: ToasterState,
-    private val item: ToastItem,
-) {
-    fun dismiss() = state.dismiss(item)
-}
-
-internal class ToastItem(
-    val id: Long,
-    val message: String,
-    val type: ToastType,
-) {
-    val visibleState = MutableTransitionState(false).apply { targetState = true }
-    var job: Job? = null
-}
-
-@Composable
-fun rememberToasterState(maxVisibleToasts: Int = 3): ToasterState {
-    val scope = rememberCoroutineScope()
-    return remember(scope, maxVisibleToasts) { ToasterState(scope, maxVisibleToasts) }
-}
-=== grep fun Toaster ===
-./app/src/main/java/me/rerere/rikkahub/ui/context/ToasterContext.kt:6:val LocalToaster = staticCompositionLocalOf<ToasterState> { error("Not provided") }
-./app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ConversationExport.kt:113:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ConversationExport.kt:153:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ConversationExport.kt:563:            LocalToaster provides toasterState
-./app/src/main/java/me/rerere/rikkahub/ui/pages/chat/VoiceMode.kt:33:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/chat/VoiceMode.kt:47:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatDrawer.kt:91:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatDrawer.kt:114:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:102:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:313:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:670:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/extensions/workspace/WorkspaceFileEditorPage.kt:35:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/extensions/workspace/WorkspaceFileEditorPage.kt:55:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/extensions/skills/SkillsPage.kt:80:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/extensions/skills/SkillsPage.kt:92:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/extensions/skills/SkillDetailPage.kt:66:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/extensions/skills/SkillDetailPage.kt:81:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/extensions/PromptPage.kt:109:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/extensions/PromptPage.kt:191:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/extensions/PromptPage.kt:596:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantLocalToolPage.kt:61:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantLocalToolPage.kt:111:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantImporter.kt:42:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantImporter.kt:69:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/debug/DebugPage.kt:61:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/debug/DebugPage.kt:170:        val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/debug/DebugPage.kt:303:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/translator/TranslatorPage.kt:88:import me.rerere.rikkahub.ui.context.LocalToaster
-./app/src/main/java/me/rerere/rikkahub/ui/pages/translator/TranslatorPage.kt:105:    val toaster = LocalToaster.current
-./app/src/main/java/me/rerere/rikkahub/ui/pages/imggen/ImgGenPage.kt:111:import me.rerere.rikkahub.ui.context.LocalToaster
-grep: write error: Broken pipe
-=== setSmallIcon usages ===
-app/src/main/java/me/rerere/rikkahub/service/KeepAliveService.kt:125:            .setSmallIcon(android.R.drawable.stat_notify_sync)
-app/src/main/java/me/rerere/rikkahub/service/WebServerService.kt:151:        .setSmallIcon(R.drawable.ic_stat_rikkahub)
-app/src/main/java/me/rerere/rikkahub/service/WebServerService.kt:170:            .setSmallIcon(R.drawable.ic_stat_rikkahub)
-app/src/main/java/me/rerere/rikkahub/service/BackgroundShellForegroundService.kt:137:            .setSmallIcon(R.drawable.ic_stat_rikkahub)
-app/src/main/java/me/rerere/rikkahub/service/ChatGenerationForegroundService.kt:167:            .setSmallIcon(R.drawable.ic_stat_rikkahub)
-app/src/main/java/me/rerere/rikkahub/service/VoiceCallService.kt:649:            .setSmallIcon(R.drawable.small_icon)
-app/src/main/java/me/rerere/rikkahub/service/WeixinBotService.kt:145:                .setSmallIcon(android.R.drawable.stat_notify_chat)
-app/src/main/java/me/rerere/rikkahub/service/WeixinBotService.kt:166:                .setSmallIcon(android.R.drawable.stat_notify_error)
-app/src/main/java/me/rerere/rikkahub/service/MemoryDreamForegroundService.kt:137:            .setSmallIcon(R.drawable.ic_stat_rikkahub)
-app/src/main/java/me/rerere/rikkahub/service/QqBotService.kt:306:                .setSmallIcon(android.R.drawable.stat_notify_chat)
-app/src/main/java/me/rerere/rikkahub/service/QqBotService.kt:327:                .setSmallIcon(android.R.drawable.stat_notify_error)
-app/src/main/java/me/rerere/rikkahub/service/MediaCreationForegroundService.kt:155:            .setSmallIcon(R.drawable.ic_stat_rikkahub)
-app/src/main/java/me/rerere/rikkahub/plugin/webview/MusicPlayerService.kt:373:            .setSmallIcon(R.drawable.small_icon)
-app/src/main/java/me/rerere/rikkahub/plugin/webview/PomodoroTimerService.kt:305:            .setSmallIcon(R.drawable.small_icon)
-app/src/main/java/me/rerere/rikkahub/utils/NotificationUtil.kt:89:            setSmallIcon(config.smallIcon)
-app/src/main/java/me/rerere/rikkahub/data/service/ProactiveMessageService.kt:446:            .setSmallIcon(android.R.drawable.stat_notify_chat)
-app/src/main/java/me/rerere/rikkahub/data/service/ProactiveMessageService.kt:469:            .setSmallIcon(android.R.drawable.stat_notify_chat)
-app/src/main/java/me/rerere/rikkahub/data/service/ProactiveMessageService.kt:494:            .setSmallIcon(android.R.drawable.stat_notify_error)
-app/src/main/java/me/rerere/rikkahub/data/service/DailySummaryService.kt:251:            .setSmallIcon(R.drawable.small_icon)
-app/src/main/java/me/rerere/rikkahub/data/service/SupabaseSyncService.kt:205:            .setSmallIcon(android.R.drawable.stat_notify_sync)
-=== res listing ===
-drawable
-drawable-hdpi
-drawable-mdpi
-drawable-xhdpi
-drawable-xxhdpi
-drawable-xxxhdpi
-font
-mipmap-anydpi-v26
-mipmap-hdpi
-mipmap-mdpi
-mipmap-xhdpi
-mipmap-xxhdpi
-mipmap-xxxhdpi
-raw
-resources.properties
-values
-values-ar
-values-de
-values-ja
-values-ko-rKR
-values-night
-values-ru
-values-th
-values-zh
-values-zh-rTW
-xml
-afdian.xml
-deepthink.xml
-docx.xml
-ic_lucide_camera.xml
-ic_media_creation.xml
-ic_translate.xml
-kofi.webp
-patreon.xml
-pdf.xml
-placeholder.webp
-placeholder_dark.webp
-siliconflow_dark.png
-siliconflow_light.png
-ic_launcher.xml
-=== libs quickjs ===
-25:quickjs = "1.1.3"
-127:quickjs = { module = "io.github.dokar3:quickjs-kt", version.ref = "quickjs" }
-=== com.whl usages ===
-app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:11:import com.whl.quickjs.wrapper.JSCallFunction
-app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:12:import com.whl.quickjs.wrapper.QuickJSContext
-app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:13:import com.whl.quickjs.wrapper.QuickJSObject
-=== com.dokar usages ===
-app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/JavascriptTool.kt:3:import com.dokar.quickjs.QuickJsException
-app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/JavascriptTool.kt:4:import com.dokar.quickjs.QuickJsInterruptedException
-app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/JavascriptTool.kt:5:import com.dokar.quickjs.binding.function
-app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/JavascriptTool.kt:6:import com.dokar.quickjs.quickJs
-=== ChatPage 680-810 ===
-                    hazeState = hazeState,
-                    displaySetting = settings.displaySetting,
-                    showBackground = showCapsuleBackground,
-                    modifier = Modifier.padding(start = 8.dp, end = 4.dp),
-                ) {
-                    IconButton(onClick = onBack) {
-                        Icon(HugeIcons.ArrowLeft01, stringResource(R.string.back))
-                    }
-                }
-            } else if (!bigScreen) {
-                ChatTopBarCapsule(
-                    hazeState = hazeState,
-                    displaySetting = settings.displaySetting,
-                    showBackground = showCapsuleBackground,
-                    modifier = Modifier.padding(start = 8.dp, end = 4.dp),
-                ) {
-                    IconButton(
-                        onClick = {
-                            scope.launch { drawerState.open() }
-                        }
-                    ) {
-                        Icon(HugeIcons.Menu03, stringResource(R.string.chat_page_open_conversation_list))
-                    }
-                }
-            }
+    private val sessionManager = ConversationSessionManager(
+        scope = appScope,
+        store = conversationStore,
+        createInitialConversation = { id ->
+            Conversation.ofId(id, assistantId = settingsStore.settingsFlow.value.getCurrentAssistant().id)
         },
-        title = {
-            val editTitleWarning = stringResource(R.string.chat_page_edit_title_warning)
-            Surface(
-                onClick = {
-                    if (conversation.messageNodes.isNotEmpty()) {
-                        titleState.open(conversation.title)
-                    } else {
-                        toaster.show(editTitleWarning, type = ToastType.Warning)
-                    }
-                },
-                color = Color.Transparent,
-            ) {
-                Column {
-                    val provider = chatModel?.findProvider(providers = settings.providers, checkOverwrite = false)
-                    Text(
-                        text = conversation.title.ifBlank { stringResource(R.string.chat_page_new_chat) },
-                        maxLines = 1,
-                        style = MaterialTheme.typography.bodyMedium,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (chatModel != null && provider != null) {
-                        Text(
-                            text = "${assistant.name.ifBlank { stringResource(R.string.assistant_page_default_assistant) }} / ${chatModel.displayName} (${provider.name})",
-                            overflow = TextOverflow.Ellipsis,
-                            maxLines = 1,
-                            color = LocalContentColor.current.copy(0.65f),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 8.sp,
-                            )
-                        )
-                    }
-                }
-            }
-        },
-        actions = {
-            IconButton(
-                onClick = {
-                    onStartVoiceCall()
-                }
-            ) {
-                Icon(HugeIcons.CallIncoming01, "Voice Call")
-            }
-
-            IconButton(
-                onClick = {
-                    onClickMenu()
-                }
-            ChatTopBarCapsule(
-                hazeState = hazeState,
-                displaySetting = settings.displaySetting,
-                showBackground = showCapsuleBackground,
-                modifier = Modifier.padding(start = 4.dp, end = 8.dp),
-            ) {
-                IconButton(
-                    onClick = {
-                        onNewChat()
-                    }
-                ) {
-                    Icon(HugeIcons.MessageAdd01, stringResource(R.string.chat_page_new_conversation))
-                }
-                ChatPageMenu(
-                    enabled = conversation.messageNodes.isNotEmpty(),
-                    onShowOverview = onShowOverview,
-                    onExport = onExport,
-                    onDelete = onDelete,
-                )
-            }
-        },
+        onGenerationFinished = ::onSessionGenerationFinished,
+        onSessionRemoved = memoryConsolidationScheduler::onConversationLeft,
     )
-    titleState.EditStateContent { title, onUpdate ->
-        AlertDialog(
-            onDismissRequest = {
-                titleState.dismiss()
-            },
-            title = {
-                Text(stringResource(R.string.chat_page_edit_title))
-            },
-            text = {
-                OutlinedTextField(
-                    value = title,
-                    onValueChange = onUpdate,
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        titleState.confirm()
-                    }
-                ) {
-                    Text(stringResource(R.string.chat_page_save))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        titleState.dismiss()
-                    }
-                ) {
-                    Text(stringResource(R.string.chat_page_cancel))
+
+    private val _errors = MutableStateFlow<List<ChatError>>(emptyList())
+    val errors: StateFlow<List<ChatError>> = _errors.asStateFlow()
+
+    fun addError(
+        error: Throwable,
+        conversationId: Uuid? = null,
+        title: String? = null,
+        solution: ChatErrorSolution? = null,
+    ) {
+        if (error is CancellationException) return
+        _errors.update {
+            it + ChatError(title = title, error = error, conversationId = conversationId, solution = solution)
+        }
+    }
+
+    fun dismissError(id: Uuid) {
+        _errors.update { list -> list.filter { it.id != id } }
+    }
+
+    fun clearAllErrors() {
+        _errors.value = emptyList()
+    }
+
+    private val _generationDoneFlow = MutableSharedFlow<Uuid>()
+    val generationDoneFlow: SharedFlow<Uuid> = _generationDoneFlow.asSharedFlow()
+
+    // 会话被删除后发出，还开着这个会话的页面据此清空输入框（草稿和附件已经删掉了）
+    private val _conversationDeletedFlow = MutableSharedFlow<Uuid>(extraBufferCapacity = 16)
+    val conversationDeletedFlow: SharedFlow<Uuid> = _conversationDeletedFlow.asSharedFlow()
+
+    fun cleanup() = runCatching { sessionManager.cleanup() }
+
+    init {
+        appScope.launch {
+            backgroundShellManager.noticeEvents.collect { event ->
+                when (event) {
+                    is BackgroundShellNoticeEvent.Posted -> postNotice(event.conversationId, event.key, event.notice)
+                    is BackgroundShellNoticeEvent.Withdrawn ->
+                        sessionManager.get(event.conversationId)?.inbox?.withdraw(event.key)
                 }
             }
-        )
+        }
     }
-=== ChatPage chat topbar grep ===
-72:import me.rerere.hugeicons.stroke.CallIncoming01
-96:import me.rerere.rikkahub.ui.components.ai.ChatTopBarCapsule
-392:                    onStartVoiceCall = {
-663:    onStartVoiceCall: () -> Unit,
-679:                ChatTopBarCapsule(
-690:                ChatTopBarCapsule(
-743:                    onStartVoiceCall()
-746:                Icon(HugeIcons.CallIncoming01, "Voice Call")
-751:                    onClickMenu()
-753:            ChatTopBarCapsule(
-858:            DropdownMenuGroup(shapes = MenuDefaults.groupShape(index = 0, count = 2)) {
-875:            DropdownMenuGroup(shapes = MenuDefaults.groupShape(index = 1, count = 2)) {
-=== ChatService public fun list ===
-199:    fun addError(
-211:    fun dismissError(id: Uuid) {
-215:    fun clearAllErrors() {
-226:    fun cleanup() = runCatching { sessionManager.cleanup() }
-254:    fun addConversationReference(conversationId: Uuid) {
-258:    fun removeConversationReference(conversationId: Uuid) {
-262:    fun getConversationFlow(conversationId: Uuid): StateFlow<Conversation> =
-266:    suspend fun getConversation(conversationId: Uuid): Conversation? =
-270:    fun getGenerationJobStateFlow(conversationId: Uuid): Flow<Job?> =
-273:    fun getProcessingStatusFlow(conversationId: Uuid): StateFlow<String?> =
-276:    fun getReplyMessageIdFlow(conversationId: Uuid): StateFlow<Uuid?> =
-279:    fun getGenerationStartedAtFlow(conversationId: Uuid): StateFlow<Long?> =
-282:    fun getConversationJobs(): Flow<Map<Uuid, Job?>> = sessionManager.getConversationJobs()
-285:    fun getActivityFlow(conversationId: Uuid): Flow<SessionActivity?> =
-317:    fun isConversationPersisted(conversationId: Uuid): Boolean =
-324:    suspend fun initializeConversation(conversationId: Uuid, assistantId: Uuid? = null) {
-400:    fun getInboxFlow(conversationId: Uuid): StateFlow<InboxState> =
-404:    fun removeInboxItem(conversationId: Uuid, itemId: Uuid) {
-410:    fun beginEditQueuedMessage(conversationId: Uuid, messageId: Uuid): QueuedMessage? =
-413:    fun finishEditQueuedMessage(
-451:    fun resumeInbox(conversationId: Uuid) {
-456:    fun sendMessage(conversationId: Uuid, content: List<UIMessagePart>, answer: Boolean = true) {
-468:    fun enqueueVoiceMessage(conversationId: Uuid, text: String): Deferred<String?> {
-490:    fun postNotice(conversationId: Uuid, key: String, notice: UIMessagePart.Notice) {
-617:    fun regenerateAtMessage(conversationId: Uuid, messageId: Uuid) {
-654:    fun handleToolApproval(
-934:    suspend fun generateTitle(
-1005:    suspend fun compressConversation(
-1205:    suspend fun updateChatAssistant(conversationId: Uuid, update: (Assistant) -> Assistant) {
-1228:    suspend fun updateChatSearch(
-1283:    suspend fun updateWorkspaceCwd(conversationId: Uuid, workspaceCwd: String?) {
-1292:    suspend fun updateConversationSystemPrompt(conversationId: Uuid, systemPrompt: String?) {
-1300:    suspend fun updateTitle(conversationId: Uuid, title: String) {
-1335:    suspend fun toggleConversationPinned(conversationId: Uuid) {
-1343:    suspend fun moveConversationToAssistant(conversationId: Uuid, assistantId: Uuid) {
-1356:    suspend fun moveConversationToFolder(conversationId: Uuid, folderId: Uuid?) {
-1372:    suspend fun updateDraftConversationFolder(conversationId: Uuid, folderId: Uuid?) {
-1387:    fun hasGeneratingConversationInFolder(folderId: Uuid): Boolean {
-1395:    suspend fun deleteFolder(folderId: Uuid) {
-1414:    suspend fun deleteConversation(conversationId: Uuid) {
-1429:    suspend fun deleteConversationsOfAssistant(assistantId: Uuid) {
-1447:    fun translateMessage(
-1485:    suspend fun clearTranslationField(conversationId: Uuid, messageId: Uuid) {
-1491:    suspend fun editMessage(
-1504:    suspend fun forkConversationAtMessage(
-1522:    suspend fun selectMessageNode(
-1539:    suspend fun setNodeFavorite(conversationId: Uuid, nodeId: Uuid, favorite: Boolean) {
-1544:    suspend fun deleteMessage(
-1555:    suspend fun deleteMessage(
-1563:    suspend fun stopGeneration(conversationId: Uuid) {
-=== DeepSeekASR grep ===
-./app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt:21:import me.rerere.asr.providers.DeepSeekASRController
-./app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt:199:                    DeepSeekASRController(context, httpClient, provider)
-./speech/src/main/java/me/rerere/asr/providers/DeepSeekASRController.kt:61:class DeepSeekASRController(
-=== ASRProviderSetting DeepSeek ===
-speech/src/main/java/me/rerere/tts/provider/providers/DeepSeekTTSProvider.kt:23:private const val TAG = "DeepSeekTTSProvider"
-speech/src/main/java/me/rerere/tts/provider/providers/DeepSeekTTSProvider.kt:28: * DeepSeek 语音合成 (REST 整段合成)。
-speech/src/main/java/me/rerere/tts/provider/providers/DeepSeekTTSProvider.kt:36:class DeepSeekTTSProvider : TTSProvider<TTSProviderSetting.DeepSeek> {
-speech/src/main/java/me/rerere/tts/provider/providers/DeepSeekTTSProvider.kt:43:        providerSetting: TTSProviderSetting.DeepSeek,
-speech/src/main/java/me/rerere/tts/provider/providers/DeepSeekTTSProvider.kt:64:                    message = "DeepSeek TTS request failed: HTTP ${response.code} ${response.message}. body=$errorBody",
-speech/src/main/java/me/rerere/tts/provider/providers/DeepSeekTTSProvider.kt:72:            throw Exception("DeepSeek TTS returned 0 bytes")
-speech/src/main/java/me/rerere/tts/provider/TTSProviderSetting.kt:302:     * DeepSeek 语音合成。走 [POST {baseUrl}/v1/tools/tts] 整段合成接口, 不是 OpenAI 兼容格式。
-speech/src/main/java/me/rerere/tts/provider/TTSProviderSetting.kt:309:    data class DeepSeek(
-speech/src/main/java/me/rerere/tts/provider/TTSProviderSetting.kt:311:        override val name: String = "DeepSeek TTS",
-speech/src/main/java/me/rerere/tts/provider/TTSProviderSetting.kt:336:                DeepSeek::class,
-speech/src/main/java/me/rerere/tts/provider/TTSManager.kt:7:import me.rerere.tts.provider.providers.DeepSeekTTSProvider
-speech/src/main/java/me/rerere/tts/provider/TTSManager.kt:34:    private val deepSeekProvider = DeepSeekTTSProvider()
-speech/src/main/java/me/rerere/tts/provider/TTSManager.kt:53:            is TTSProviderSetting.DeepSeek -> deepSeekProvider.generateSpeech(context, providerSetting, request)
-speech/src/main/java/me/rerere/tts/provider/TTSManager.kt:75:            is TTSProviderSetting.DeepSeek -> deepSeekProvider.promptGuidance
-speech/src/main/java/me/rerere/asr/providers/DeepSeekASRController.kt:44:private const val TAG = "DeepSeekASR"
-speech/src/main/java/me/rerere/asr/providers/DeepSeekASRController.kt:53: * DeepSeek ASR Controller。
-speech/src/main/java/me/rerere/asr/providers/DeepSeekASRController.kt:55: * DeepSeek ASR 是非流式 HTTP 接口: multipart 上传一段完整音频, 一次返回整段文本。
-speech/src/main/java/me/rerere/asr/providers/DeepSeekASRController.kt:56: * 录音期间按 [ASRProviderSetting.DeepSeek.segmentDurationSec] 或单次上限把 PCM 切段,
-speech/src/main/java/me/rerere/asr/providers/DeepSeekASRController.kt:61:class DeepSeekASRController(
-speech/src/main/java/me/rerere/asr/providers/DeepSeekASRController.kt:64:    private val provider: ASRProviderSetting.DeepSeek
-=== ChatPage imports tail ===
-84:import me.rerere.rikkahub.data.datastore.Settings
-85:import me.rerere.rikkahub.data.datastore.findProvider
-86:import me.rerere.rikkahub.data.datastore.getSelectedASRProvider
-87:import me.rerere.rikkahub.data.model.Assistant
-88:import me.rerere.rikkahub.data.model.Conversation
-89:import me.rerere.rikkahub.data.repository.WorkspaceRepository
-90:import me.rerere.rikkahub.service.BackgroundShellStatus
-91:import me.rerere.rikkahub.service.ChatError
-92:import me.rerere.rikkahub.service.SessionActivity
-93:import me.rerere.rikkahub.ui.components.ai.BackgroundTasksSheet
-94:import me.rerere.rikkahub.ui.components.ai.ChatAttachmentPickerActions
-95:import me.rerere.rikkahub.ui.components.ai.ChatInput
-96:import me.rerere.rikkahub.ui.components.ai.ChatTopBarCapsule
-97:import me.rerere.rikkahub.ui.components.ai.FilesPicker
-98:import me.rerere.rikkahub.ui.components.ai.SearchMode
-99:import me.rerere.rikkahub.ui.components.ai.completion.WorkspaceCompletionProvider
-100:import me.rerere.rikkahub.ui.components.ai.rememberChatAttachmentPickerActions
-101:import me.rerere.rikkahub.ui.context.LocalNavController
-102:import me.rerere.rikkahub.ui.context.LocalToaster
-103:import me.rerere.rikkahub.ui.context.Navigator
-104:import me.rerere.rikkahub.ui.hooks.ChatInputState
-105:import me.rerere.rikkahub.ui.hooks.EditStateContent
-106:import me.rerere.rikkahub.ui.hooks.useEditState
-107:import me.rerere.rikkahub.ui.pages.home.isHomeTwoPane
-108:import me.rerere.rikkahub.utils.base64Decode
-109:import me.rerere.rikkahub.utils.navigateToChatPage
-110:import org.koin.androidx.compose.koinViewModel
-111:import org.koin.compose.koinInject
-112:import org.koin.core.parameter.parametersOf
-113:import kotlin.uuid.Uuid
-=== AssistantLocalToolPage Switch ===
-17:import androidx.compose.material3.Switch
-292:                    Switch(
+
+    private fun onSessionGenerationFinished(session: ConversationSession, cause: Throwable?) {
+        // 取消只来自停止（已自行暂停）或删除，这里再暂停会盖掉停止后用户发送时恢复的队列
+        if (cause != null && cause !is CancellationException) session.inbox.pause()
+        if (session.state.value.isAwaitingToolApproval) {
+            session.inbox.failReplyWaiters(context.getString(R.string.chat_page_voice_tool_approval))
+        }
+        appScope.launch {
+            // 先压缩再处理收件箱：压缩任务结束时会再回到这里
+            if (cause == null && launchAutoCompressIfNeeded(session) != null) return@launch
+            dispatchInbox(session.id)
+        }
+    }
+
+    // 保留 UI/Web 的入口，生命周期和状态查询统一交给 SessionManager。
+    fun addConversationReference(conversationId: Uuid) {
+        sessionManager.acquire(conversationId)
+    }
+
+    fun removeConversationReference(conversationId: Uuid) {
+        sessionManager.release(conversationId)
+    }
+=== ChatService 340-470 ===
+        createIfMissing: Boolean = true,
+        newConversationAssistantId: Uuid? = null,
+        block: suspend (ConversationSession) -> T,
+    ): T = sessionManager.withSession(conversationId) { session ->
+        session.initialize(
+            load = { loadConversation(conversationId) },
+            create = {
+                if (!createIfMissing) throw NotFoundException("Conversation not found")
+                newConversation(conversationId, newConversationAssistantId)
+            },
+        )
+        block(session)
+    }
+
+    // 带上助手的预设消息；[assistantId] 为空或助手已被删除时用当前助手
+    private suspend fun newConversation(conversationId: Uuid, assistantId: Uuid? = null): Conversation {
+        val settings = settingsStore.awaitLoaded()
+        val assistant = assistantId?.let { settings.getAssistantById(it) } ?: settings.getCurrentAssistant()
+        return Conversation.ofId(
+            id = conversationId,
+            assistantId = assistant.id,
+            newConversation = true
+        ).updateCurrentMessages(assistant.presetMessages)
+    }
+
+    // 引入会话配置之前创建的会话没有固定配置，加载时按助手当前的值补上，之后不再随助手变化。
+    private suspend fun loadConversation(conversationId: Uuid): Conversation? {
+        val conversation = conversationRepo.getConversationById(conversationId) ?: return null
+        // settingsFlow 在启动初期还是占位值，固定配置必须基于真实设置
+        val bound = conversation.bindConfig(settingsStore.awaitLoaded())
+        if (bound !== conversation) conversationRepo.updateConversationConfig(bound)
+        return bound
+    }
+
+    /**
+     * 加载会话后在最新状态上修改并落库。
+     * 删除消息或切换分支也可能解除工具审批阻塞，落库后重新检查队列。
+     */
+    private suspend fun mutate(conversationId: Uuid, transform: (Conversation) -> Conversation): Conversation =
+        withLoadedSession(conversationId) { session ->
+            session.update(transform)
+            session.flush().also { dispatchInbox(conversationId) }
+        }
+
+    // 只删上次落库时引用、这次落库不再引用的文件；只在内存里出现过的文件宁可漏删也不误删
+    private fun deleteUnreferencedFiles(previous: Conversation, current: Conversation) {
+        val session = sessionManager.get(current.id)
+        val queuedFiles = (session?.inbox?.state?.value?.messages.orEmpty() +
+            listOfNotNull(session?.submittingMessage))
+            .flatMap { it.parts }.localFileUrls().map { it.toUri() }
+        val retainedFiles = (current.files + queuedFiles).toSet()
+        val deletedFiles = previous.files.filter { it !in retainedFiles }
+        if (deletedFiles.isNotEmpty()) {
+            filesManager.deleteChatFiles(deletedFiles)
+            Log.w(TAG, "deleteUnreferencedFiles: $deletedFiles")
+        }
+    }
+
+    // ---- 发送消息 ----
+
+    fun getInboxFlow(conversationId: Uuid): StateFlow<InboxState> =
+        sessionManager.getInboxFlow(conversationId)
+
+    /** 删除收件箱里的一项：用户输入连同只被它引用的附件一起删，通知直接丢弃 */
+    fun removeInboxItem(conversationId: Uuid, itemId: Uuid) {
+        (sessionManager.get(conversationId)?.inbox?.remove(itemId) as? QueuedMessage)
+            ?.let(::cleanupQueuedAttachments)
+        dispatchInbox(conversationId)
+    }
+
+    fun beginEditQueuedMessage(conversationId: Uuid, messageId: Uuid): QueuedMessage? =
+        sessionManager.get(conversationId)?.inbox?.beginEdit(messageId)
+
+    fun finishEditQueuedMessage(
+        conversationId: Uuid,
+        messageId: Uuid,
+        parts: List<UIMessagePart>? = null
+    ) {
+        sessionManager.get(conversationId)?.inbox?.finishEdit(messageId, parts)
+            ?.let(::cleanupQueuedAttachments)
+        dispatchInbox(conversationId)
+    }
+
+    private fun cleanupQueuedAttachments(previous: QueuedMessage) {
+        val candidates = previous.parts.localFileUrls()
+        if (candidates.isEmpty()) return
+        appScope.launch {
+            try {
+                // 未打开的会话及未选中的分支也可能引用同一附件。
+                val persistedReferences =
+                    candidates.filter { conversationRepo.hasFileReference(it) }.toSet()
+                // 数据库查询挂起期间队列可能已推进，删除前重新读取内存引用。
+                val currentSessions = sessionManager.snapshot()
+                val unusedFiles = unreferencedQueuedAttachmentUrls(
+                    previous = previous,
+                    conversations = currentSessions.map { it.state.value },
+                    pendingMessages = currentSessions.flatMap {
+                        it.inbox.state.value.messages + listOfNotNull(it.submittingMessage)
+                    },
+                ) - persistedReferences
+                if (unusedFiles.isNotEmpty()) {
+                    filesManager.deleteChatFiles(unusedFiles.map { it.toUri() })
+                }
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                // 无法确认引用时保留文件，避免误删。
+                Log.w(TAG, "Failed to clean queued attachments", e)
+            }
+        }
+    }
+
+    fun resumeInbox(conversationId: Uuid) {
+        sessionManager.get(conversationId)?.inbox?.resume()
+        dispatchInbox(conversationId)
+    }
+
+    fun sendMessage(conversationId: Uuid, content: List<UIMessagePart>, answer: Boolean = true) {
+        if (content.isEmptyInputMessage()) return
+        val session = sessionManager.getOrCreate(conversationId)
+        synchronized(session) {
+            // 没有排队的用户输入时，新消息就是用户要继续的意思；等待中的通知跟着这一轮发出
+            if (session.inbox.state.value.messages.isEmpty()) session.inbox.resume()
+            session.inbox.enqueue(content, answer)
+            dispatchInbox(conversationId)
+        }
+    }
+
+    /** Enqueue immediately; the result belongs to this item even after edits or later turns. */
+    fun enqueueVoiceMessage(conversationId: Uuid, text: String): Deferred<String?> {
+        val session = sessionManager.getOrCreate(conversationId)
+        val reply = CompletableDeferred<String?>()
+=== service dir ===
+BackgroundShellForegroundService.kt
+BackgroundShellManager.kt
+ChatFloatingTracker.kt
+ChatGenerationForegroundService.kt
+ChatNotificationManager.kt
+ChatService.kt
+ConversationInbox.kt
+ConversationSession.kt
+ConversationSessionManager.kt
+CronExpressionParser.kt
+KeepAliveRestartReceiver.kt
+KeepAliveService.kt
+MediaCreationForegroundService.kt
+MediaCreationService.kt
+MemoryDreamForegroundService.kt
+QqBotService.kt
+RikkaAccessibilityService.kt
+VoiceCallService.kt
+WebServerService.kt
+WeixinBotService.kt
+WorkspaceDocumentsProvider.kt
+=== grep session save ===
+app/src/main/java/me/rerere/rikkahub/service/ChatService.kt:880:    private suspend fun saveTurnCheckpoint(session: ConversationSession) {
+app/src/main/java/me/rerere/rikkahub/service/ChatService.kt:1318:            session.updateMetadata(transform, persist = { persist() })
+app/src/main/java/me/rerere/rikkahub/service/ConversationSession.kt:162:            persist(updated)
+=== master ChatPage actions (origin/master) ===
+697:                    onStartVoiceCall()
+698-                }
+699-            ) {
+700-                Icon(HugeIcons.CallIncoming01, "Voice Call")
+701-            }
+702-
+703-            IconButton(
+704-                onClick = {
+705-                    onClickMenu()
+706-                }
+707-            ) {
+708-                Icon(if (previewMode) HugeIcons.Cancel01 else HugeIcons.LeftToRightListBullet, "Chat Options")
+709-            }
+710-
+711-            IconButton(
+712-                onClick = {
+713-                    onNewChat()
+714-                }
+715-            ) {
+716-                Icon(HugeIcons.MessageAdd01, "New Message")
+717-            }
+718-        },
+719-    )
+720-    titleState.EditStateContent { title, onUpdate ->
+721-        AlertDialog(
+722-            onDismissRequest = {
+723-                titleState.dismiss()
+724-            },
+725-            title = {
+726-                Text(stringResource(R.string.chat_page_edit_title))
+727-            },
+728-            text = {
+729-                OutlinedTextField(
+730-                    value = title,
+731-                    onValueChange = onUpdate,
+732-                    modifier = Modifier.fillMaxWidth(),
+733-                    singleLine = true,
+734-                )
+735-            },
+736-            confirmButton = {
+737-                TextButton(
+738-                    onClick = {
+739-                        titleState.confirm()
+740-                    }
+741-                ) {
+742-                    Text(stringResource(R.string.chat_page_save))

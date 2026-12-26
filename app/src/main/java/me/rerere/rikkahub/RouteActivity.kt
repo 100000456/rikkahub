@@ -381,10 +381,6 @@ class RouteActivity : ComponentActivity() {
             ) {
                 Toaster(
                     state = toastState,
-                    darkTheme = LocalDarkMode.current,
-                    richColors = true,
-                    alignment = Alignment.TopCenter,
-                    showCloseButton = true,
                 )
                 TTSController()
                 Box(

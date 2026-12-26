@@ -302,7 +302,7 @@ class PomodoroTimerService : android.app.Service() {
         )
 
         return NotificationCompat.Builder(this, POMODORO_NOTIFICATION_CHANNEL_ID)
-            .setSmallIcon(R.drawable.small_icon)
+            .setSmallIcon(R.drawable.ic_stat_rikkahub)
             .setContentTitle("番茄钟")
             .setContentText("剩余时间: $timeText")
             .setContentIntent(launchPendingIntent)

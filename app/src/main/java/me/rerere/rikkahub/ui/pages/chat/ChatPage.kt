@@ -746,10 +746,6 @@ private fun TopBar(
                 Icon(HugeIcons.CallIncoming01, "Voice Call")
             }
 
-            IconButton(
-                onClick = {
-                    onClickMenu()
-                }
             ChatTopBarCapsule(
                 hazeState = hazeState,
                 displaySetting = settings.displaySetting,

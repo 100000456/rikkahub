@@ -1,0 +1,8 @@
+PATCHED RouteActivity toaster
+PATCHED plugin/webview/MusicPlayerService.kt
+PATCHED plugin/webview/PomodoroTimerService.kt
+PATCHED data/service/DailySummaryService.kt
+PATCHED service/VoiceCallService.kt
+PATCHED gradle quickjs
+PATCHED ChatPage actions
+done

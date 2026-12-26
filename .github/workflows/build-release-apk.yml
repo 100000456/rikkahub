@@ -209,4 +209,4 @@ jobs:
             基于 RikkaHub 源码，包名和签名跟开发版一致，可以直接覆盖安装，数据不丢。
           files: app/build/outputs/apk/release/*.apk
 
-# rebuild marker: 2026-12-26T21:52+08:00 主动消息加悬浮球提醒，重编正式包
+# rebuild marker: 2026-12-27T03:20+08:00 主动消息断线重试 + 语音识别补上硅基流动，重编正式包

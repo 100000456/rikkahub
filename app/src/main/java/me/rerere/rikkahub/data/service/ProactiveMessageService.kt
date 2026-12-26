@@ -105,6 +105,10 @@ object ProactiveMessageScheduler {
         }
         val gapMinutes = ((triggerAt - System.currentTimeMillis()) / 60_000L).coerceAtLeast(0L)
         Log.d(TAG, "next proactive message in $gapMinutes minute(s)")
+
+        // WorkManager 兜底：闹钟被系统压住时，JobScheduler 还能把它叫起来
+        runCatching { ProactiveMessageWorker.scheduleAt(context, triggerAt) }
+            .onFailure { Log.w(TAG, "workmanager fallback failed", it) }
     }
 
     fun cancel(context: Context) {
@@ -112,6 +116,7 @@ object ProactiveMessageScheduler {
             .edit()
             .remove(KEY_NEXT_TRIGGER)
             .apply()
+        runCatching { ProactiveMessageWorker.cancel(context) }
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
         val pending = pendingIntent(context, PendingIntent.FLAG_NO_CREATE) ?: return
         alarmManager.cancel(pending)
@@ -181,9 +186,14 @@ class ProactiveMessageReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             ProactiveMessageScheduler.ACTION_FIRE -> {
-                context.startForegroundService(
-                    Intent(context, ProactiveMessageTriggerService::class.java)
-                )
+                try {
+                    context.startForegroundService(
+                        Intent(context, ProactiveMessageTriggerService::class.java)
+                    )
+                } catch (e: Exception) {
+                    Log.w(TAG, "start trigger service failed, fallback to workmanager", e)
+                    ProactiveMessageWorker.runNow(context)
+                }
             }
 
             Intent.ACTION_BOOT_COMPLETED -> {
@@ -255,6 +265,14 @@ class ProactiveMessageTriggerService : Service(), KoinComponent {
             ProactiveMessageScheduler.PREFS_NAME,
             Context.MODE_PRIVATE
         )
+        // 闹钟和 WorkManager 兜底可能撞在一起，隔太近就只算一次
+        if (!force) {
+            val last = runtimePrefs.getLong(ProactiveMessageScheduler.KEY_LAST_TRIGGER, 0L)
+            if (last > 0L && System.currentTimeMillis() - last < 45_000L) {
+                Log.d(TAG, "just fired, skip duplicate")
+                return
+            }
+        }
         // 固定时间点模式下两个点可能靠得近，不能用间隔去当去重标准
         if (!force && !setting.useFixedTimes) {
             val lastTrigger = runtimePrefs.getLong(ProactiveMessageScheduler.KEY_LAST_TRIGGER, 0L)
@@ -268,7 +286,7 @@ class ProactiveMessageTriggerService : Service(), KoinComponent {
             .putLong(ProactiveMessageScheduler.KEY_LAST_TRIGGER, System.currentTimeMillis())
             .apply()
 
-        val settings = settingsStore.settingsFlow.first()
+        val settings = settingsStore.awaitLoaded()
         val assistant = settings.assistants.find { it.id.toString() == setting.assistantId }
             ?: settings.getCurrentAssistant()
         val model = settings.findModelById(assistant.chatModelId ?: settings.chatModelId) ?: run {
@@ -387,6 +405,17 @@ class ProactiveMessageTriggerService : Service(), KoinComponent {
         }
 
         notifyArrival(conversationId.toString(), assistant.name.ifBlank { "AI" }, replyText)
+        if (setting.floatingBubbleEnabled &&
+            (Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+                android.provider.Settings.canDrawOverlays(this))
+        ) {
+            FloatingBubbleService.show(
+                this,
+                conversationId.toString(),
+                assistant.name.ifBlank { "AI" },
+                assistant.avatar
+            )
+        }
         Log.d(TAG, "proactive message delivered: ${replyText.take(60)}")
     }
 

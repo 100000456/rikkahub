@@ -24,6 +24,8 @@ data class ProactiveMessageSetting(
     val aggressiveDebounceSeconds: Int = 30,
     /** 两次之间至少隔多久，免得我太碎嘴 */
     val aggressiveMinIntervalSeconds: Int = 300,
+    /** 悬浮球提醒：主动消息到了弹个球，点一下直达聊天页 */
+    val floatingBubbleEnabled: Boolean = false,
 )
 
 /**

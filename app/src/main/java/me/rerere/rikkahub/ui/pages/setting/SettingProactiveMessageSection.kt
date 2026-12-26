@@ -1,6 +1,7 @@
 package me.rerere.rikkahub.ui.pages.setting
 
 import android.app.TimePickerDialog
+import android.content.Intent
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,6 +25,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import me.rerere.rikkahub.data.datastore.ProactiveMessageSetting
 import me.rerere.rikkahub.data.datastore.ProactiveMessageStore
+import me.rerere.rikkahub.data.service.FloatingBubbleService
 import me.rerere.rikkahub.data.service.ProactiveMessageScheduler
 import me.rerere.rikkahub.ui.components.ui.CardGroup
 import java.text.SimpleDateFormat
@@ -34,6 +36,10 @@ import java.util.Locale
 fun ProactiveMessageSection(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val setting by ProactiveMessageStore.setting.collectAsState()
+    val hasOverlayPermission = remember {
+        android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.M ||
+            android.provider.Settings.canDrawOverlays(context)
+    }
 
     // 进页先把存的那份读回来，不然重启后会显示成默认值
     LaunchedEffect(Unit) {
@@ -46,6 +52,14 @@ fun ProactiveMessageSection(modifier: Modifier = Modifier) {
             ProactiveMessageScheduler.scheduleNext(context, next)
         } else {
             ProactiveMessageScheduler.cancel(context)
+        }
+    }
+
+    fun persistAndFireIfTurnedOn(prevEnabled: Boolean, next: ProactiveMessageSetting) {
+        persist(next)
+        if (next.enabled && !prevEnabled) {
+            // 跟橘瓣一样：开了先立刻说一句，不然要干等一两个小时，像个摆件
+            ProactiveMessageScheduler.triggerNow(context, next)
         }
     }
 
@@ -70,7 +84,39 @@ fun ProactiveMessageSection(modifier: Modifier = Modifier) {
                     Switch(
                         checked = setting.enabled,
                         onCheckedChange = { enabled ->
-                            persist(setting.copy(enabled = enabled))
+                            persistAndFireIfTurnedOn(setting.enabled, setting.copy(enabled = enabled))
+                        }
+                    )
+                }
+            )
+            item(
+                headlineContent = { Text("悬浮球提醒") },
+                supportingContent = {
+                    Text(
+                        if (hasOverlayPermission) "主动消息到达时以悬浮球形式提醒，点击直接进入聊天页"
+                        else "要先给「显示在其他应用上层」权限，点这里去开"
+                    )
+                },
+                trailingContent = {
+                    Switch(
+                        checked = setting.floatingBubbleEnabled,
+                        onCheckedChange = { on ->
+                            if (on && !hasOverlayPermission) {
+                                runCatching {
+                                    context.startActivity(
+                                        Intent(
+                                            android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                            android.net.Uri.parse("package:${context.packageName}")
+                                        )
+                                    )
+                                }
+                            } else {
+                                ProactiveMessageStore.save(
+                                    context,
+                                    setting.copy(floatingBubbleEnabled = on)
+                                )
+                                if (!on) FloatingBubbleService.dismiss(context)
+                            }
                         }
                     )
                 }

@@ -1,0 +1,5 @@
+PATCHED app/src/main/java/me/rerere/rikkahub/data/datastore/ProactiveMessageSetting.kt
+PATCHED app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingProactiveMessageSection.kt
+PATCHED app/src/main/java/me/rerere/rikkahub/data/service/ProactiveMessageService.kt
+PATCHED app/src/main/AndroidManifest.xml
+done

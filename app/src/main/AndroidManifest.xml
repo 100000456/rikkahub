@@ -301,6 +301,15 @@
       android:exported="false"
       android:foregroundServiceType="dataSync" />
 
+    <service
+      android:name=".data.service.FloatingBubbleService"
+      android:exported="false"
+      android:foregroundServiceType="specialUse">
+      <property
+        android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+        android:value="show a floating bubble when a proactive message arrives" />
+    </service>
+
     <receiver
       android:name=".data.service.ProactiveMessageReceiver"
       android:exported="true">

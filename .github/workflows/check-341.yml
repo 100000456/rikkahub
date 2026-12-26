@@ -24,6 +24,20 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install web-ui dependencies
+        working-directory: web-ui
+        run: pnpm install --frozen-lockfile
+
       - name: Gradle cache
         uses: actions/cache@v4
         with:
@@ -112,4 +126,4 @@ jobs:
           git commit -m "ci: 341 compile ok" || true
           git push origin HEAD:merge-341 || true
 
-# marker 2026-12-26 18:20 (flavored task name)
+# marker 2026-12-26 18:50 (add pnpm/node for :web:buildWebUi)

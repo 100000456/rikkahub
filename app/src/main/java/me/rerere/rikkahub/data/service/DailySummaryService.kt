@@ -248,7 +248,7 @@ class DailySummaryTriggerService : Service() {
 
         val notification = NotificationCompat.Builder(this, CHAT_COMPLETED_NOTIFICATION_CHANNEL_ID)
             .setContentTitle("正在执行定时任务...")
-            .setSmallIcon(R.drawable.small_icon)
+            .setSmallIcon(R.drawable.ic_stat_rikkahub)
             .setPriority(NotificationCompat.PRIORITY_MIN)
             .build()
         startForeground(NOTIFICATION_ID, notification)

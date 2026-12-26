@@ -1,0 +1,31 @@
+name: Patch 341 A
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fixt-341.yml'
+      - 'ci/patch341a.py'
+      - 'ci/snip341.sh'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: merge-341
+          fetch-depth: 0
+
+      - name: Patch and snip
+        run: |
+          python3 ci/patch341a.py
+          bash ci/snip341.sh > .ci-snip.txt 2>&1 || true
+          git diff --stat
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "ci: 341 patch A + snip" || true
+          git pull --rebase origin merge-341 || true
+          git push origin HEAD:merge-341

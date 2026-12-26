@@ -1,0 +1,24 @@
+theirs .github/workflows/daily-build.yml (we deleted)
+union  README.md
+theirs README_ZH_CN.md (we deleted)
+theirs README_ZH_TW.md (we deleted)
+union  ai/src/main/java/me/rerere/ai/provider/providers/openai/ChatCompletionsAPI.kt
+union  app/build.gradle.kts
+theirs app/schemas/me.rerere.rikkahub.data.db.AppDatabase/26.json (add/add)
+theirs app/schemas/me.rerere.rikkahub.data.db.AppDatabase/27.json (add/add)
+ours   app/src/debug/res/mipmap-anydpi-v26/ic_launcher.xml (theirs deleted)
+union  app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt
+union  app/src/main/java/me/rerere/rikkahub/RouteActivity.kt
+ours   app/src/main/java/me/rerere/rikkahub/data/ai/GenerationLoop.kt (theirs deleted)
+union  app/src/main/java/me/rerere/rikkahub/data/ai/tools/ChatToolFactory.kt
+union  app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/LocalToolOption.kt
+union  app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/LocalTools.kt
+union  app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt
+union  app/src/main/java/me/rerere/rikkahub/data/db/AppDatabase.kt
+union  app/src/main/java/me/rerere/rikkahub/di/AppModule.kt
+union  app/src/main/java/me/rerere/rikkahub/di/RepositoryModule.kt
+union  app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt
+union  app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt
+union  app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantLocalToolPage.kt
+union  app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt
+union  app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingPage.kt

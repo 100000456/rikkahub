@@ -48,11 +48,17 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import android.content.Context
+import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
+import androidx.paging.insertSeparators
+import androidx.paging.map
 import androidx.paging.compose.itemKey
 import me.rerere.rikkahub.R
+import me.rerere.rikkahub.data.datastore.ConversationSortOrder
 import me.rerere.rikkahub.data.model.Conversation
 import me.rerere.rikkahub.ui.theme.extendColors
+import me.rerere.rikkahub.utils.mirrorForRtl
 import me.rerere.rikkahub.utils.toLocalString
 import java.time.LocalDate
 import java.time.ZoneId
@@ -64,13 +70,63 @@ import kotlin.uuid.Uuid
 sealed class ConversationListItem {
     data class DateHeader(
         val date: LocalDate,
-        val label: String
+        val label: String,
+        val sortOrder: ConversationSortOrder = ConversationSortOrder.UPDATE_TIME,
     ) : ConversationListItem()
     data object PinnedHeader : ConversationListItem()
     data class Item(
         val conversation: Conversation
     ) : ConversationListItem()
 }
+
+/** 会话在列表里归入哪一天：按创建时间排序时以创建日期分组，否则以更新日期分组 */
+fun Conversation.sortDate(sortOrder: ConversationSortOrder): LocalDate {
+    val instant = when (sortOrder) {
+        ConversationSortOrder.UPDATE_TIME -> updateAt
+        ConversationSortOrder.CREATE_TIME -> createAt
+    }
+    return instant.atZone(ZoneId.systemDefault()).toLocalDate()
+}
+
+/** 日期分组标题：今天、昨天，更早的显示日期（跨年时带年份） */
+fun Context.conversationDateLabel(date: LocalDate): String {
+    val today = LocalDate.now()
+    return when (date) {
+        today -> getString(R.string.chat_page_today)
+        today.minusDays(1) -> getString(R.string.chat_page_yesterday)
+        else -> date.toLocalString(date.year != today.year)
+    }
+}
+
+/** 给按「置顶优先、再按时间」排好序的会话插入置顶标题和日期分组标题 */
+fun PagingData<Conversation>.withConversationHeaders(
+    sortOrder: ConversationSortOrder,
+    dateLabel: (LocalDate) -> String,
+): PagingData<ConversationListItem> = map { ConversationListItem.Item(it) }
+    .insertSeparators<ConversationListItem.Item, ConversationListItem> { before, after ->
+        when {
+            after == null -> null
+            after.conversation.isPinned -> {
+                if (before == null) ConversationListItem.PinnedHeader else null
+            }
+
+            else -> {
+                val afterDate = after.conversation.sortDate(sortOrder)
+                val sameGroup = before != null &&
+                    !before.conversation.isPinned &&
+                    before.conversation.sortDate(sortOrder) == afterDate
+                if (sameGroup) {
+                    null
+                } else {
+                    ConversationListItem.DateHeader(
+                        date = afterDate,
+                        label = dateLabel(afterDate),
+                        sortOrder = sortOrder,
+                    )
+                }
+            }
+        }
+    }
 
 @Composable
 fun ColumnScope.ConversationList(
@@ -79,6 +135,7 @@ fun ColumnScope.ConversationList(
     conversationJobs: Collection<Uuid>,
     listState: LazyListState,
     modifier: Modifier = Modifier,
+    header: (@Composable () -> Unit)? = null,
     onClick: (Conversation) -> Unit = {},
     onDelete: (Conversation) -> Unit = {},
     onRegenerateTitle: (Conversation) -> Unit = {},
@@ -87,13 +144,16 @@ fun ColumnScope.ConversationList(
     onMoveToFolder: (Conversation) -> Unit = {}
 ) {
     var hasScrolledToCurrent by remember(current.id) { mutableStateOf(false) }
+    // 列表顶部若放了 header，会话项在 LazyColumn 中的位置要往后挪一位
+    val headerCount = if (header != null) 1 else 0
 
     LaunchedEffect(current.id, conversations.itemCount, hasScrolledToCurrent) {
         if (hasScrolledToCurrent) return@LaunchedEffect
-        val currentIndex = conversations.itemSnapshotList.items.indexOfFirst {
+        val itemIndex = conversations.itemSnapshotList.items.indexOfFirst {
             (it as? ConversationListItem.Item)?.conversation?.id == current.id
         }
-        if (currentIndex >= 0) {
+        if (itemIndex >= 0) {
+            val currentIndex = itemIndex + headerCount
             val isVisible = listState.layoutInfo.visibleItemsInfo.any { it.index == currentIndex }
             if (!isVisible) {
                 listState.scrollToItem(currentIndex)
@@ -107,6 +167,12 @@ fun ColumnScope.ConversationList(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        if (header != null) {
+            item(key = "header", contentType = "header") {
+                header()
+            }
+        }
+
         if (conversations.itemCount == 0) {
             item {
                 Surface(
@@ -130,7 +196,8 @@ fun ColumnScope.ConversationList(
             count = conversations.itemCount,
             key = conversations.itemKey { item ->
                 when (item) {
-                    is ConversationListItem.DateHeader -> "date_${item.date}"
+                    // key 带上排序方式，避免切换排序后列表锚定到另一种排序下的同日期分组而发生跳动
+                    is ConversationListItem.DateHeader -> "date_${item.sortOrder}_${item.date}"
                     is ConversationListItem.PinnedHeader -> "pinned_header"
                     is ConversationListItem.Item -> item.conversation.id.toString()
                 }
@@ -276,19 +343,20 @@ private fun ConversationItem(
             AnimatedVisibility(conversation.isPinned) {
                 Icon(
                     imageVector = HugeIcons.Pin,
-                    contentDescription = "Pinned",
+                    contentDescription = stringResource(R.string.conversation_list_pinned),
                     modifier = Modifier.size(12.dp),
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
             AnimatedVisibility(loading) {
+                val generatingLabel = stringResource(R.string.conversation_list_generating)
                 Box(
                     modifier = Modifier
                         .clip(CircleShape)
                         .background(MaterialTheme.extendColors.green6)
                         .size(4.dp)
                         .semantics {
-                            contentDescription = "Loading"
+                            contentDescription = generatingLabel
                         }
                 )
             }
@@ -336,7 +404,7 @@ private fun ConversationItem(
                         showDropdownMenu = false
                     },
                     leadingIcon = {
-                        Icon(HugeIcons.Forward02, null)
+                        Icon(HugeIcons.Forward02, null, modifier = Modifier.mirrorForRtl())
                     }
                 )
 

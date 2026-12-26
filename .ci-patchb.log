@@ -1,0 +1,8 @@
+PATCHED app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginLoader.kt
+PATCHED app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt
+PATCHED app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt
+PATCHED app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantLocalToolPage.kt
+PATCHED app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt
+PATCHED ui/pages/setting/SettingAmapSection.kt
+PATCHED ui/pages/setting/SettingSupabaseSection.kt
+done

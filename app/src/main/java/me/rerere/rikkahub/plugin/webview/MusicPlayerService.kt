@@ -370,7 +370,7 @@ class MusicPlayerService : Service() {
         return NotificationCompat.Builder(this, MUSIC_PLAYER_NOTIFICATION_CHANNEL_ID)
             .setContentTitle("🎵 $title")
             .setContentText(artist)
-            .setSmallIcon(R.drawable.small_icon)
+            .setSmallIcon(R.drawable.ic_stat_rikkahub)
             .setContentIntent(launchPendingIntent)
             .addAction(android.R.drawable.ic_menu_close_clear_cancel, "停止", stopPendingIntent)
             .setOngoing(currentState == STATE_PLAYING)

@@ -32,4 +32,9 @@ data class ConversationEntity(
     val workspaceCwd: String = "",
     @ColumnInfo("folder_id", defaultValue = "")
     val folderId: String = "",
+    @ColumnInfo("config", defaultValue = "")
+    val config: String = "",
+    // 最后一条消息的摘要，保存会话时从消息里算出来，会话列表直接读它，不用加载消息
+    @ColumnInfo("preview", defaultValue = "")
+    val preview: String = "",
 )

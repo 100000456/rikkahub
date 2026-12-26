@@ -6,12 +6,18 @@ import {
   ConversationQuickJump,
   getConversationMessageAnchorId,
 } from "~/components/conversation-quick-jump";
+import {
+  ConversationPinScroll,
+  findLastPinnableNodeId,
+  isPinnableMessage,
+  type PinRequest,
+  usePinAnchor,
+} from "~/components/conversation-pin";
 import { ConversationSidebar } from "~/components/conversation-sidebar";
 import {
   Conversation,
   ConversationContent,
   ConversationEmptyState,
-  ConversationScrollButton,
 } from "~/components/extended/conversation";
 import { ChatInput } from "~/components/input/chat-input";
 import { ChatMessage } from "~/components/message/chat-message";
@@ -46,6 +52,7 @@ import {
   type ProviderModel,
   type Settings,
   type UIMessagePart,
+  isNoticeOnly,
 } from "~/types";
 import { MessageSquare } from "lucide-react";
 import Logo from "~/components/logo";
@@ -113,6 +120,8 @@ function getQuickJumpPreview(
   if (!fallbackPart) return t("conversations.preview.empty_message");
 
   switch (fallbackPart.type) {
+    case "notice":
+      return truncatePreviewText(fallbackPart.title.trim());
     case "image":
       return t("conversations.preview.image");
     case "video":
@@ -421,15 +430,15 @@ function useDraftInputController({
   isHomeRoute,
   homeDraftId,
   setHomeDraftId,
-  useConversationPromptInjection,
+  folderId,
   navigate,
   refreshList,
 }: {
   activeId: string | null;
   isHomeRoute: boolean;
   homeDraftId: string;
+  folderId: string | null;
   setHomeDraftId: React.Dispatch<React.SetStateAction<string>>;
-  useConversationPromptInjection: boolean;
   navigate: ReturnType<typeof useNavigate>;
   refreshList: () => void;
 }) {
@@ -442,7 +451,6 @@ function useDraftInputController({
   const addDraftParts = useChatInputStore((state) => state.addParts);
   const removeDraftPart = useChatInputStore((state) => state.removePartAt);
   const getSubmitParts = useChatInputStore((state) => state.getSubmitParts);
-  const getPromptInjectionIds = useChatInputStore((state) => state.getPromptInjectionIds);
   const clearDraft = useChatInputStore((state) => state.clearDraft);
 
   const inputText = draft?.text ?? "";
@@ -486,16 +494,10 @@ function useDraftInputController({
 
     const conversationId = uuidv4();
     setHomeDraftId(createHomeDraftId());
-    const promptInjectionIds = getPromptInjectionIds(draftKey);
 
     await api.post<{ status: string }>(`conversations/${conversationId}/messages`, {
       parts,
-      ...(useConversationPromptInjection
-        ? {
-            modeInjectionIds: promptInjectionIds.modeInjectionIds,
-            lorebookIds: promptInjectionIds.lorebookIds,
-          }
-        : {}),
+      folderId,
     });
     clearDraft(draftKey);
 
@@ -505,12 +507,11 @@ function useDraftInputController({
     activeId,
     clearDraft,
     draftKey,
-    getPromptInjectionIds,
+    folderId,
     getSubmitParts,
     navigate,
     refreshList,
     setHomeDraftId,
-    useConversationPromptInjection,
   ]);
 
   const replaceDraft = React.useCallback(
@@ -558,6 +559,7 @@ const ConversationTimeline = React.memo(
     settings,
     conversationAssistantId,
     contentClassName,
+    pinRequest,
     onEdit,
     onDelete,
     onFork,
@@ -574,6 +576,7 @@ const ConversationTimeline = React.memo(
     settings: Settings | null;
     conversationAssistantId: string | null;
     contentClassName?: string;
+    pinRequest: PinRequest | null;
     onEdit: (message: MessageDto) => void | Promise<void>;
     onDelete: (messageId: string) => Promise<void>;
     onFork: (messageId: string) => Promise<void>;
@@ -607,11 +610,26 @@ const ConversationTimeline = React.memo(
 
       return map;
     }, [settings]);
+    const pinAnchor = usePinAnchor(selectedNodeMessages, pinRequest);
+    // 按轮分组（每条用户消息开始新的一轮），置顶那一轮至少一屏高，用户消息才能停在顶部
+    const turns = React.useMemo(() => {
+      const result: { key: string; items: { item: SelectedNodeMessage; index: number }[] }[] = [];
+      selectedNodeMessages.forEach((item, index) => {
+        const last = result[result.length - 1];
+        if (!last || isPinnableMessage(item.message)) {
+          result.push({ key: item.node.id, items: [{ item, index }] });
+        } else {
+          last.items.push({ item, index });
+        }
+      });
+      return result;
+    }, [selectedNodeMessages]);
 
     return (
       <Conversation className="flex-1 min-h-0">
         <ConversationContent
           className={cn("mx-auto w-full max-w-3xl gap-4 px-4 py-6", contentClassName)}
+          scrollClassName="[container-type:size]"
         >
           {!activeId && !isHomeRoute && (
             <ConversationEmptyState
@@ -642,50 +660,65 @@ const ConversationTimeline = React.memo(
           {!detailLoading &&
             !detailError &&
             activeId &&
-            selectedNodeMessages.map(({ node, message }, index) => {
-              const model = message.modelId ? (modelById.get(message.modelId) ?? null) : null;
+            turns.map((turn, turnIndex) => (
+              <div
+                key={turn.key}
+                className="flex flex-col gap-4"
+                style={
+                  pinAnchor?.nodeId === turn.key
+                    ? { minHeight: `calc(100cqh + ${pinAnchor.extraHeight}px)` }
+                    : undefined
+                }
+              >
+                {turn.items.map(({ item: { node, message }, index }) => {
+                  const model = message.modelId ? (modelById.get(message.modelId) ?? null) : null;
 
-              return (
-                <div
-                  key={message.id}
-                  id={getConversationMessageAnchorId(message.id)}
-                  className="scroll-mt-24"
-                >
-                  <ChatMessage
-                    node={node}
-                    message={message}
-                    loading={isGenerating && index === selectedNodeMessages.length - 1}
-                    isLastMessage={index === selectedNodeMessages.length - 1}
-                    assistant={assistant}
-                    model={model}
-                    onEdit={onEdit}
-                    onDelete={onDelete}
-                    onFork={onFork}
-                    onRegenerate={onRegenerate}
-                    onSelectBranch={onSelectBranch}
-                    onToolApproval={onToolApproval}
-                  />
-                </div>
-              );
-            })}
-          {!detailLoading && !detailError && activeId && isGenerating && (
-            <div className="flex items-start py-2">
-              <TypingIndicator className="px-1 py-2" />
-            </div>
-          )}
+                  return (
+                    <div
+                      key={message.id}
+                      id={getConversationMessageAnchorId(message.id)}
+                      className="scroll-mt-24"
+                    >
+                      <ChatMessage
+                        node={node}
+                        message={message}
+                        loading={isGenerating && index === selectedNodeMessages.length - 1}
+                        isLastMessage={index === selectedNodeMessages.length - 1}
+                        assistant={assistant}
+                        model={model}
+                        onEdit={onEdit}
+                        onDelete={onDelete}
+                        onFork={onFork}
+                        onRegenerate={onRegenerate}
+                        onSelectBranch={onSelectBranch}
+                        onToolApproval={onToolApproval}
+                      />
+                    </div>
+                  );
+                })}
+                {/* 放在最后一轮里：置顶时这一轮至少一屏高，放在外面会被挤到屏幕下方 */}
+                {isGenerating && turnIndex === turns.length - 1 && (
+                  <div className="flex items-start py-2">
+                    <TypingIndicator className="px-1 py-2" />
+                  </div>
+                )}
+              </div>
+            ))}
         </ConversationContent>
 
         {canQuickJump ? (
           <ConversationQuickJump
-            items={selectedNodeMessages.map(({ message }) => ({
-              id: message.id,
-              role: message.role,
-              preview: getQuickJumpPreview(message, t),
-            }))}
+            items={selectedNodeMessages
+              .filter(({ message }) => !isNoticeOnly(message))
+              .map(({ message }) => ({
+                id: message.id,
+                role: message.role,
+                preview: getQuickJumpPreview(message, t),
+              }))}
           />
         ) : null}
 
-        <ConversationScrollButton />
+        <ConversationPinScroll anchor={pinAnchor} />
       </Conversation>
     );
   },
@@ -720,7 +753,6 @@ function ConversationsPageInner() {
   const { panel, closePanel } = useWorkbench();
 
   const { settings, assistants, currentAssistantId, currentAssistant } = useCurrentAssistant();
-  const { currentModel, currentProvider } = useCurrentModel();
   const {
     folders,
     selectedFolderId,
@@ -752,6 +784,24 @@ function ConversationsPageInner() {
 
   const { detail, detailLoading, detailError, selectedNodeMessages, resetDetail } =
     useConversationDetail(activeId, updateConversationSummary);
+  const { currentModel, currentProvider } = useCurrentModel(detail);
+
+  // 发送后置顶我的消息（设置里的“发送后：置顶我的消息”）
+  const pinMessageEnabled = settings?.displaySetting.chatScrollMode === "pin_message";
+  const pinSeqRef = React.useRef(0);
+  const [pinState, setPinState] = React.useState<{
+    conversationId: string;
+    request: PinRequest;
+  } | null>(null);
+  const setPinRequest = React.useCallback(
+    (request: PinRequest | null) => {
+      setPinState(request && activeId ? { conversationId: activeId, request } : null);
+    },
+    [activeId],
+  );
+  // 切换会话时清掉；切换的这一帧旧请求也不能用到新会话上
+  React.useEffect(() => setPinState(null), [activeId]);
+  const pinRequest = pinState?.conversationId === activeId ? pinState.request : null;
 
   const {
     draftKey,
@@ -769,7 +819,7 @@ function ConversationsPageInner() {
     isHomeRoute,
     homeDraftId,
     setHomeDraftId,
-    useConversationPromptInjection: currentAssistant?.allowConversationPromptInjection === true,
+    folderId: selectedFolderId,
     navigate,
     refreshList,
   });
@@ -832,11 +882,14 @@ function ConversationsPageInner() {
   const handleRegenerate = React.useCallback(
     async (messageId: string) => {
       if (!activeId) return;
+      if (pinMessageEnabled) {
+        setPinRequest({ seq: ++pinSeqRef.current, type: "turn", messageId });
+      }
       await api.post<{ status: string }>(`conversations/${activeId}/regenerate`, {
         messageId,
       });
     },
-    [activeId],
+    [activeId, pinMessageEnabled],
   );
 
   const handleSelectBranch = React.useCallback(
@@ -907,7 +960,20 @@ function ConversationsPageInner() {
 
   const handleSend = React.useCallback(async () => {
     if (!editingSession) {
-      await handleSubmit();
+      if (pinMessageEnabled && activeId) {
+        // 发送前记下最后一条用户消息，新消息出现后置顶它
+        setPinRequest({
+          seq: ++pinSeqRef.current,
+          type: "next",
+          afterNodeId: findLastPinnableNodeId(selectedNodeMessages),
+        });
+      }
+      try {
+        await handleSubmit();
+      } catch (error) {
+        setPinRequest(null);
+        throw error;
+      }
       return;
     }
 
@@ -925,7 +991,15 @@ function ConversationsPageInner() {
 
     setEditingSession(null);
     clearCurrentDraft();
-  }, [activeId, clearCurrentDraft, editingSession, getCurrentSubmitParts, handleSubmit]);
+  }, [
+    activeId,
+    clearCurrentDraft,
+    editingSession,
+    getCurrentSubmitParts,
+    handleSubmit,
+    pinMessageEnabled,
+    selectedNodeMessages,
+  ]);
 
   const handleTogglePinConversation = React.useCallback(
     async (conversationId: string) => {
@@ -1075,6 +1149,7 @@ function ConversationsPageInner() {
             onRegenerate={handleRegenerate}
             onSelectBranch={handleSelectBranch}
             onToolApproval={handleToolApproval}
+            pinRequest={pinRequest}
           />
         </div>
       )}
@@ -1094,7 +1169,6 @@ function ConversationsPageInner() {
           value={inputText}
           attachments={inputAttachments}
           conversation={detail}
-          draftKey={draftKey}
           ready={draftKey !== null}
           isGenerating={detail?.isGenerating ?? false}
           disabled={detailLoading || Boolean(detailError)}

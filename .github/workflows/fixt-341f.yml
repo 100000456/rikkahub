@@ -1,0 +1,29 @@
+name: Patch 341 F
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fixt-341f.yml'
+      - 'ci/patch341f.py'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Patch
+        run: |
+          python3 ci/patch341f.py > .ci-patchf.log 2>&1 || true
+          cat .ci-patchf.log
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: 主动消息加悬浮球提醒 + 开了先冒一句 + awaitLoaded + WorkManager 兜底" || true
+          git pull --rebase origin master || true
+          git push origin HEAD:master

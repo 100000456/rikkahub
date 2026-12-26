@@ -23,6 +23,7 @@ import me.rerere.ui.components.SelectTextField
 val ASRProviderSetting.typeName: String
     get() = when (this) {
         is ASRProviderSetting.OpenAIRealtime -> "OpenAI Realtime"
+        is ASRProviderSetting.SiliconFlow -> "SiliconFlow"
         is ASRProviderSetting.DashScope -> "DashScope"
         is ASRProviderSetting.Volcengine -> "Volcengine"
         is ASRProviderSetting.MiMo -> "MiMo"
@@ -64,6 +65,7 @@ fun ASRProviderConfigure(
         CardGroup {
             when (setting) {
                 is ASRProviderSetting.OpenAIRealtime -> openAIRealtimeASRItems(setting, onValueChange)
+                is ASRProviderSetting.SiliconFlow -> siliconFlowASRItems(setting, onValueChange)
                 is ASRProviderSetting.DashScope -> dashScopeASRItems(setting, onValueChange)
                 is ASRProviderSetting.Volcengine -> volcengineASRItems(setting, onValueChange)
                 is ASRProviderSetting.MiMo -> miMoASRItems(setting, onValueChange)
@@ -71,6 +73,75 @@ fun ASRProviderConfigure(
                 is ASRProviderSetting.DeepSeek -> deepSeekASRItems(setting, onValueChange)
             }
         }
+    }
+}
+
+private fun CardGroupScope.siliconFlowASRItems(
+    setting: ASRProviderSetting.SiliconFlow,
+    onValueChange: (ASRProviderSetting) -> Unit
+) {
+    formItem(
+        headlineContent = { Text(stringResource(R.string.setting_asr_configure_api_key)) },
+        supportingContent = { Text("硅基流动的 API Key") }
+    ) {
+        OutlinedTextField(
+            value = setting.apiKey,
+            onValueChange = { onValueChange(setting.copy(apiKey = it)) },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("sk-...") }
+        )
+    }
+
+    formItem(
+        headlineContent = { Text(stringResource(R.string.setting_asr_configure_base_url)) },
+        supportingContent = { Text("请求地址，一般不用改") }
+    ) {
+        OutlinedTextField(
+            value = setting.baseUrl,
+            onValueChange = { onValueChange(setting.copy(baseUrl = it)) },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("https://api.siliconflow.cn/v1/audio/transcriptions") }
+        )
+    }
+
+    formItem(
+        headlineContent = { Text(stringResource(R.string.setting_asr_configure_model)) },
+        supportingContent = { Text("模型名，比如 FunAudioLLM/Spirit-tiny") }
+    ) {
+        OutlinedTextField(
+            value = setting.model,
+            onValueChange = { onValueChange(setting.copy(model = it)) },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("FunAudioLLM/Spirit-tiny") }
+        )
+    }
+
+    formItem(
+        headlineContent = { Text(stringResource(R.string.setting_asr_configure_language)) },
+        supportingContent = { Text("留空就是自动识别") }
+    ) {
+        OutlinedTextField(
+            value = setting.language,
+            onValueChange = { onValueChange(setting.copy(language = it)) },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("zh") }
+        )
+    }
+
+    formItem(
+        headlineContent = { Text(stringResource(R.string.setting_asr_configure_sample_rate)) },
+        supportingContent = { Text("录音采样率，16000 Hz 即可") }
+    ) {
+        OutlinedNumberInput(
+            value = setting.sampleRate,
+            onValueChange = { value ->
+                if (value in 8000..48000) {
+                    onValueChange(setting.copy(sampleRate = value))
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            label = "Sample Rate"
+        )
     }
 }
 

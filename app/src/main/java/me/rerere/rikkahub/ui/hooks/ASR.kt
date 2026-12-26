@@ -21,6 +21,7 @@ import me.rerere.asr.providers.DashScopeASRController
 import me.rerere.asr.providers.DeepSeekASRController
 import me.rerere.asr.providers.MiMoASRController
 import me.rerere.asr.providers.OpenAIRealtimeASRController
+import me.rerere.asr.providers.SiliconFlowASRController
 import me.rerere.asr.providers.StepASRController
 import me.rerere.asr.providers.VolcengineASRController
 import me.rerere.rikkahub.data.datastore.SettingsStore
@@ -57,10 +58,6 @@ fun rememberCustomAsrState(): CustomAsrState {
 
 /**
  * 非 Compose 版本的工厂函数，供 Service 等非 UI 场景创建独立的 ASR 实例。
- *
- * 这是个 suspend 函数，会真正挂起等待 provider 设置完成后才返回实例。
- * 如果改成“发射后不管”的 launch，调用方拿到的是 controller 还是 null 的半成品，
- * 紧接着调 start() 就会静默失败，录音永远没真正启动。
  */
 suspend fun createCustomAsrState(
     context: Context,
@@ -172,6 +169,11 @@ internal class CustomAsrStateImpl(
                 is ASRProviderSetting.OpenAIRealtime -> {
                     if (provider.apiKey.isBlank()) return null
                     OpenAIRealtimeASRController(context, httpClient, provider)
+                }
+
+                is ASRProviderSetting.SiliconFlow -> {
+                    if (provider.apiKey.isBlank()) return null
+                    SiliconFlowASRController(context, httpClient, provider)
                 }
 
                 is ASRProviderSetting.DashScope -> {

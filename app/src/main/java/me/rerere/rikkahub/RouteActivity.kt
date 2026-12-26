@@ -355,16 +355,6 @@ class RouteActivity : ComponentActivity() {
         }
         val migrationState by DatabaseMigrationTracker.state.collectAsStateWithLifecycle()
 
-        val startScreen = Screen.Chat(
-            id = if (readBooleanPreference("create_new_conversation_on_start", true)) {
-                Uuid.random().toString()
-            } else {
-                readStringPreference(
-                    "lastConversationId",
-                    Uuid.random().toString()
-                ) ?: Uuid.random().toString()
-            }
-        )
         // IM 模式开关放在 SharedPreferences 里：启动时 Settings 可能还没读完，栈底要同步决定
         val startScreen = if (readBooleanPreference(IM_MODE_PREFERENCE, false)) {
             Screen.Home
@@ -445,8 +435,6 @@ class RouteActivity : ComponentActivity() {
                         },
                         entryProvider = entryProvider {
                             entry<Screen.Chat>(
-                                metadata = NavDisplay.transitionSpec { fadeIn() togetherWith fadeOut() }
-                                    + NavDisplay.popTransitionSpec { fadeIn() togetherWith fadeOut() }
                                 // 经典模式下聊天页是栈底，切换会话用淡入淡出；
                                 // IM 模式下它是从 Home 推进来的二级页面，宽屏时作为 Home 右侧的详情栏
                                 metadata = if (imMode) {
@@ -460,10 +448,6 @@ class RouteActivity : ComponentActivity() {
                                     id = Uuid.parse(key.id),
                                     text = key.text,
                                     files = key.files.map { it.toUri() },
-                                    nodeId = key.nodeId?.let { Uuid.parse(it) }
-                                )
-                            }
-
                                     nodeId = key.nodeId?.let { Uuid.parse(it) },
                                     assistantId = key.assistantId?.let { Uuid.parse(it) },
                                 )
@@ -735,6 +719,8 @@ class RouteActivity : ComponentActivity() {
                                     pluginManager = koinInject<PluginManager>(),
                                     onNavigateBack = { backStack.removeLastOrNull() }
                                 )
+                            }
+
                             entry<Screen.SettingMedia> {
                                 SettingMediaPage()
                             }
@@ -744,18 +730,14 @@ class RouteActivity : ComponentActivity() {
                             }
 
 
-
                             entry<Screen.SettingMcpDetail> { key ->
                                 SettingMcpDetailPage(id = Uuid.parse(key.serverId))
                             }
 
 
-
                             entry<Screen.QuickStart> {
                                 QuickStartPage()
                             }
-
-
 
 
 
@@ -863,8 +845,7 @@ class RouteActivity : ComponentActivity() {
                                 )
                                 if (state != null) {
                                     Text(
-                                        text = "v${state.from} → ${state.to}",
-                                        text = "v${state.from} → v${state.to}",
+                                                                                text = "v${state.from} → v${state.to}",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )

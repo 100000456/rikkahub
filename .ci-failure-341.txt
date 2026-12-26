@@ -1,310 +1,122 @@
-=== check341 failure at Sat Dec 26 10:12:36 UTC 2026 ===
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:29:42 Conflicting import: imported name 'SettingsStore' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:32:38 Conflicting import: imported name 'FilesManager' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:35:43 Conflicting import: imported name 'WorkspaceRepository' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:37:37 Conflicting import: imported name 'BackupManager' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:38:37 Conflicting import: imported name 'RestoreFailedException' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:44:38 Conflicting import: imported name 'FilesManager' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:46:42 Conflicting import: imported name 'SettingsStore' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:48:37 Conflicting import: imported name 'BackupManager' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:49:37 Conflicting import: imported name 'RestoreFailedException' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:52:35 Conflicting import: imported name 'WebServerService' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:53:33 Conflicting import: imported name 'CrashHandler' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:54:33 Conflicting import: imported name 'DatabaseUtil' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:55:43 Conflicting import: imported name 'WorkspaceRepository' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:60:35 Conflicting import: imported name 'WebServerService' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:61:33 Conflicting import: imported name 'CrashHandler' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt:62:33 Conflicting import: imported name 'DatabaseUtil' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:64:18 Unresolved reference 'sonner'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:65:18 Unresolved reference 'sonner'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:66:30 Conflicting import: imported name 'Serializable' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:67:42 Conflicting import: imported name 'SettingsStore' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:70:30 Conflicting import: imported name 'Serializable' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:71:42 Conflicting import: imported name 'SettingsStore' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:170:33 Conflicting import: imported name 'CrashHandler' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:183:33 Conflicting import: imported name 'CrashHandler' is ambiguous.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:294:13 'else' entry must be the last one in a 'when' expression.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:331:26 Unresolved reference 'rememberToasterState'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:397:17 Unresolved reference 'Toaster'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:653:69 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:653:91 Unresolved reference 'name'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/ConversationMetaGenerator.kt:24:30 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/ConversationMetaGenerator.kt:42:30 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:82:57 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:83:19 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:83:19 Candidate 'fun <T> T.takeIf(predicate: (T) -> Boolean): T?' is inapplicable because of a receiver type mismatch. Actual receiver type is '??? (Ambiguity: getAssistantById, [me/rerere/rikkahub/data/datastore/getAssistantById, me/rerere/rikkahub/data/datastore/getAssistantById])'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:83:26 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:83:31 Unresolved reference 'enableMemory'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:92:43 Unresolved reference 'autoConsolidateMemory'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:298:36 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:298:42 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:298:63 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:298:70 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:298:96 Unresolved reference 'abilities'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:299:35 Operator call 'component1()' is ambiguous for destructuring of type 'uninferred ??? (Unknown type for type parameter K)'. Applicable candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:299:35 Operator call 'component2()' is ambiguous for destructuring of type 'uninferred ??? (Unknown type for type parameter K)'. Applicable candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:299:45 Unresolved reference 'memoryModelId'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:299:61 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:299:61 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:299:61 Candidate 'fun <T, R> T.let(block: (T) -> R): R' is inapplicable because of a receiver type mismatch. Actual receiver type is 'uninferred ??? (Unknown type for type parameter T)'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:299:65 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:299:70 Cannot infer type for type parameter 'A'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:299:70 Cannot infer type for type parameter 'B'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:299:73 Unresolved reference 'memoryModelReasoningLevel'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:300:36 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:300:36 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:300:36 Candidate 'fun <T, R> T.let(block: (T) -> R): R' is inapplicable because of a receiver type mismatch. Actual receiver type is 'uninferred ??? (Unknown type for type parameter T)'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:300:40 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:300:45 Cannot infer type for type parameter 'A'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:301:57 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:304:18 Cannot infer type for type parameter 'K'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:304:18 Cannot infer type for type parameter 'V'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:304:18 This declaration needs opt-in. Its usage must be marked with '@kotlin.ExperimentalStdlibApi' or '@OptIn(kotlin.ExperimentalStdlibApi::class)'
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:304:23 No parameter with name 'tools' found.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:304:31 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:304:43 Cannot infer type for type parameter 'A'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/MemoryConsolidator.kt:304:43 Cannot infer type for type parameter 'B'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/TranslationHandler.kt:43:48 Unresolved reference 'modelId'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:241:17 Inapplicable candidate(s): fun copy(init: Boolean = ..., dynamicColor: Boolean = ..., themeId: String = ..., customThemes: List<??? (Unresolved qualified name: CustomTheme)> = ..., developerMode: Boolean = ..., displaySetting: DisplaySetting = ..., networkSetting: NetworkSetting = ..., favoriteModels: List<Uuid> = ..., chatModelId: Uuid = ..., fastModelId: Uuid = ..., fastModelReasoningLevel: ReasoningLevel = ..., imageGenerationModelId: Uuid = ..., titlePrompt: String = ..., translateModeId: Uuid = ..., translatePrompt: String = ..., translateThinkingBudget: Int = ..., enableSuggestion: Boolean = ..., suggestionPrompt: String = ..., ocrModelId: Uuid = ..., ocrPrompt: String = ..., compressModelId: Uuid = ..., compressPrompt: String = ..., assistantId: Uuid = ..., providers: List<??? (Unresolved qualified name: ProviderSetting)> = ..., assistants: List<Assistant> = ..., assistantTags: List<??? (Unresolved qualified name: Tag)> = ..., searchServices: List<??? (Unresolved qualified name: SearchServiceOptions)> = ..., searchCommonOptions: ??? (Unresolved qualified name: SearchCommonOptions) = ..., searchServiceSelected: Int = ..., mcpServers: List<??? (Unresolved qualified name: McpServerConfig)> = ..., webDavConfig: WebDavConfig = ..., s3Config: ??? (Unresolved qualified name: S3Config) = ..., ttsProviders: List<??? (Unresolved qualified name: TTSProviderSetting)> = ..., selectedTTSProviderId: Uuid = ..., defaultTTSPlaybackSpeed: Float = ..., asrProviders: List<??? (Unresolved qualified name: ASRProviderSetting)> = ..., selectedASRProviderId: Uuid? = ..., modeInjections: List<??? (Unresolved qualified name: PromptInjection.ModeInjection)> = ..., lorebooks: List<??? (Unresolved qualified name: Lorebook)> = ..., quickMessages: List<??? (Unresolved qualified name: QuickMessage)> = ..., webServerEnabled: Boolean = ..., webServerPort: Int = ..., webServerJwtEnabled: Boolean = ..., webServerAccessPassword: String = ..., webServerLocalhostOnly: Boolean = ..., backupReminderConfig: BackupReminderConfig = ..., launchCount: Int = ..., sponsorAlertDismissedAt: Int = ..., forceConfirmToolCalls: Boolean = ..., autoApproveAllTools: Boolean = ..., workflowHeadlessBlockSensitive: Boolean = ...): Settings
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:242:43 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:242:43 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:242:43 Candidate 'fun <T, R> Iterable<T>.map(transform: (T) -> R): List<R>' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: ProviderSetting)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:242:49 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:243:34 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:261:17 Inapplicable candidate(s): fun copy(init: Boolean = ..., dynamicColor: Boolean = ..., themeId: String = ..., customThemes: List<??? (Unresolved qualified name: CustomTheme)> = ..., developerMode: Boolean = ..., displaySetting: DisplaySetting = ..., networkSetting: NetworkSetting = ..., favoriteModels: List<Uuid> = ..., chatModelId: Uuid = ..., fastModelId: Uuid = ..., fastModelReasoningLevel: ReasoningLevel = ..., imageGenerationModelId: Uuid = ..., titlePrompt: String = ..., translateModeId: Uuid = ..., translatePrompt: String = ..., translateThinkingBudget: Int = ..., enableSuggestion: Boolean = ..., suggestionPrompt: String = ..., ocrModelId: Uuid = ..., ocrPrompt: String = ..., compressModelId: Uuid = ..., compressPrompt: String = ..., assistantId: Uuid = ..., providers: List<??? (Unresolved qualified name: ProviderSetting)> = ..., assistants: List<Assistant> = ..., assistantTags: List<??? (Unresolved qualified name: Tag)> = ..., searchServices: List<??? (Unresolved qualified name: SearchServiceOptions)> = ..., searchCommonOptions: ??? (Unresolved qualified name: SearchCommonOptions) = ..., searchServiceSelected: Int = ..., mcpServers: List<??? (Unresolved qualified name: McpServerConfig)> = ..., webDavConfig: WebDavConfig = ..., s3Config: ??? (Unresolved qualified name: S3Config) = ..., ttsProviders: List<??? (Unresolved qualified name: TTSProviderSetting)> = ..., selectedTTSProviderId: Uuid = ..., defaultTTSPlaybackSpeed: Float = ..., asrProviders: List<??? (Unresolved qualified name: ASRProviderSetting)> = ..., selectedASRProviderId: Uuid? = ..., modeInjections: List<??? (Unresolved qualified name: PromptInjection.ModeInjection)> = ..., lorebooks: List<??? (Unresolved qualified name: Lorebook)> = ..., quickMessages: List<??? (Unresolved qualified name: QuickMessage)> = ..., webServerEnabled: Boolean = ..., webServerPort: Int = ..., webServerJwtEnabled: Boolean = ..., webServerAccessPassword: String = ..., webServerLocalhostOnly: Boolean = ..., backupReminderConfig: BackupReminderConfig = ..., launchCount: Int = ..., sponsorAlertDismissedAt: Int = ..., forceConfirmToolCalls: Boolean = ..., autoApproveAllTools: Boolean = ..., workflowHeadlessBlockSensitive: Boolean = ...): Settings
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:262:43 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:262:43 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:262:43 Candidate 'fun <T, R> Iterable<T>.map(transform: (T) -> R): List<R>' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: ProviderSetting)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:262:49 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:263:34 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:283:14 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:283:14 Candidate 'fun <T> Iterable<T>.find(predicate: (T) -> Boolean): T?' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: ProviderSetting)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:283:19 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/account/ProviderAccountManager.kt:283:24 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:109:14 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:109:14 Candidate 'fun <T> Iterable<T>.filter(predicate: (T) -> Boolean): List<T>' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: McpServerConfig)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:109:21 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:109:26 Unresolved reference 'commonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:109:53 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:110:24 Cannot infer type for value parameter 'server'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:111:24 Unresolved reference 'commonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:112:31 Cannot infer type for value parameter 'tool'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:112:44 Unresolved reference 'enable'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:113:22 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:113:22 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:113:28 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:113:36 Cannot infer type for type parameter 'A'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:113:36 Cannot infer type for type parameter 'B'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:113:36 Cannot infer type for type parameter 'C'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:113:50 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpManager.kt:113:61 Unresolved reference 'commonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:78:60 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:78:60 Candidate 'fun <T> Iterable<T>.find(predicate: (T) -> Boolean): T?' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: McpServerConfig)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:78:65 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:78:70 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:88:70 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:88:70 Candidate 'fun <T> Iterable<T>.find(predicate: (T) -> Boolean): T?' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: McpServerConfig)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:88:75 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:88:80 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:90:32 Unresolved reference 'commonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:99:13 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:110:37 Cannot infer type for type parameter 'K'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:110:37 Cannot infer type for type parameter 'V'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:110:37 This declaration needs opt-in. Its usage must be marked with '@kotlin.ExperimentalStdlibApi' or '@OptIn(kotlin.ExperimentalStdlibApi::class)'
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:116:42 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:116:46 Argument type mismatch: actual type is 'Map.Entry<uninferred ??? (Unknown type for type parameter K), uninferred ??? (Unknown type for type parameter V)>', but 'McpOAuthState?' was expected.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:117:24 Unresolved reference 'clone'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:117:53 Unresolved reference 'commonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:117:67 Cannot infer type for type parameter 'K'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:117:67 Cannot infer type for type parameter 'V'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:117:67 This declaration needs opt-in. Its usage must be marked with '@kotlin.ExperimentalStdlibApi' or '@OptIn(kotlin.ExperimentalStdlibApi::class)'
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:119:63 Unresolved reference 'commonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:265:17 Inapplicable candidate(s): fun copy(init: Boolean = ..., dynamicColor: Boolean = ..., themeId: String = ..., customThemes: List<??? (Unresolved qualified name: CustomTheme)> = ..., developerMode: Boolean = ..., displaySetting: DisplaySetting = ..., networkSetting: NetworkSetting = ..., favoriteModels: List<Uuid> = ..., chatModelId: Uuid = ..., fastModelId: Uuid = ..., fastModelReasoningLevel: ReasoningLevel = ..., imageGenerationModelId: Uuid = ..., titlePrompt: String = ..., translateModeId: Uuid = ..., translatePrompt: String = ..., translateThinkingBudget: Int = ..., enableSuggestion: Boolean = ..., suggestionPrompt: String = ..., ocrModelId: Uuid = ..., ocrPrompt: String = ..., compressModelId: Uuid = ..., compressPrompt: String = ..., assistantId: Uuid = ..., providers: List<??? (Unresolved qualified name: ProviderSetting)> = ..., assistants: List<Assistant> = ..., assistantTags: List<??? (Unresolved qualified name: Tag)> = ..., searchServices: List<??? (Unresolved qualified name: SearchServiceOptions)> = ..., searchCommonOptions: ??? (Unresolved qualified name: SearchCommonOptions) = ..., searchServiceSelected: Int = ..., mcpServers: List<??? (Unresolved qualified name: McpServerConfig)> = ..., webDavConfig: WebDavConfig = ..., s3Config: ??? (Unresolved qualified name: S3Config) = ..., ttsProviders: List<??? (Unresolved qualified name: TTSProviderSetting)> = ..., selectedTTSProviderId: Uuid = ..., defaultTTSPlaybackSpeed: Float = ..., asrProviders: List<??? (Unresolved qualified name: ASRProviderSetting)> = ..., selectedASRProviderId: Uuid? = ..., modeInjections: List<??? (Unresolved qualified name: PromptInjection.ModeInjection)> = ..., lorebooks: List<??? (Unresolved qualified name: Lorebook)> = ..., quickMessages: List<??? (Unresolved qualified name: QuickMessage)> = ..., webServerEnabled: Boolean = ..., webServerPort: Int = ..., webServerJwtEnabled: Boolean = ..., webServerAccessPassword: String = ..., webServerLocalhostOnly: Boolean = ..., backupReminderConfig: BackupReminderConfig = ..., launchCount: Int = ..., sponsorAlertDismissedAt: Int = ..., forceConfirmToolCalls: Boolean = ..., autoApproveAllTools: Boolean = ..., workflowHeadlessBlockSensitive: Boolean = ...): Settings
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:266:45 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:266:45 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:266:45 Candidate 'fun <T, R> Iterable<T>.map(transform: (T) -> R): List<R>' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: McpServerConfig)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:266:51 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:267:32 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:268:33 Unresolved reference 'clone'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:268:62 Unresolved reference 'commonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:268:76 Cannot infer type for type parameter 'K'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:268:76 Cannot infer type for type parameter 'V'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpOAuthCoordinator.kt:268:76 This declaration needs opt-in. Its usage must be marked with '@kotlin.ExperimentalStdlibApi' or '@OptIn(kotlin.ExperimentalStdlibApi::class)'
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:169:73 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:169:73 Candidate 'fun <T> Iterable<T>.find(predicate: (T) -> Boolean): T?' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: McpServerConfig)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:169:78 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:169:83 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:174:28 Unresolved reference 'commonOptions' on receiver of type 'Any'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:174:66 Unresolved reference 'commonOptions' on receiver of type 'Any'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:175:26 Argument type mismatch: actual type is 'Any', but 'McpServerConfig' was expected.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:179:62 Unresolved reference 'id' on receiver of type 'Any'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:179:79 Argument type mismatch: actual type is 'Any', but 'McpServerConfig' was expected.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:180:26 Assignment type mismatch: actual type is 'Any', but 'McpServerConfig' was expected.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:183:31 Argument type mismatch: actual type is 'Any', but 'McpServerConfig' was expected.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:317:51 Cannot infer type for value parameter 'storedConfig'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:318:38 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:319:57 Unresolved reference 'commonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:320:34 Unresolved reference 'clone'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:320:69 Unresolved reference 'commonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:320:83 Cannot infer type for type parameter 'K'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:320:83 Cannot infer type for type parameter 'V'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:320:83 This declaration needs opt-in. Its usage must be marked with '@kotlin.ExperimentalStdlibApi' or '@OptIn(kotlin.ExperimentalStdlibApi::class)'
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:321:26 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:321:31 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:384:76 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:384:76 Candidate 'fun <T> Iterable<T>.find(predicate: (T) -> Boolean): T?' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: McpServerConfig)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:384:81 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:385:20 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:386:24 Unresolved reference 'commonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/mcp/McpSessionRegistry.kt:387:24 Unresolved reference 'commonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:56:59 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:56:59 Candidate 'fun <T> List<T>.getOrElse(index: Int, defaultValue: (Int) -> T): T' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: SearchServiceOptions)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:59:49 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:63:59 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:63:59 Candidate 'fun <T> List<T>.getOrElse(index: Int, defaultValue: (Int) -> T): T' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: SearchServiceOptions)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:66:49 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:89:47 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:89:47 Candidate 'fun <T> List<T>.getOrElse(index: Int, defaultValue: (Int) -> T): T' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: SearchServiceOptions)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:92:37 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:104:63 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:104:63 Candidate 'fun <T> List<T>.getOrElse(index: Int, defaultValue: (Int) -> T): T' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: SearchServiceOptions)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:107:53 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:111:63 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:111:63 Candidate 'fun <T> List<T>.getOrElse(index: Int, defaultValue: (Int) -> T): T' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: SearchServiceOptions)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/SearchTools.kt:114:53 Cannot infer type for type parameter 'T'. Specify it explicitly.
+=== check341 failure at Sat Dec 26 10:22:13 UTC 2026 ===
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:384:21 No parameter with name 'darkTheme' found.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:385:21 No parameter with name 'richColors' found.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:386:21 No parameter with name 'alignment' found.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt:387:21 No parameter with name 'showCloseButton' found.
 e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/AvatarTool.kt:83:31 No value passed for parameter 'fn'.
 e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/AvatarTool.kt:84:21 No parameter with name 'settings' found.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/TextToSpeechTool.kt:31:42 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/TextToSpeechTool.kt:32:15 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/TextToSpeechTool.kt:32:15 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/TextToSpeechTool.kt:32:15 Candidate 'fun <T, R> T.let(block: (T) -> R): R' is inapplicable because of a receiver type mismatch. Actual receiver type is '??? (Ambiguity: getSelectedTTSProvider, [me/rerere/rikkahub/data/datastore/getSelectedTTSProvider, me/rerere/rikkahub/data/datastore/getSelectedTTSProvider])'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/TextToSpeechTool.kt:32:19 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/transformers/OcrTransformer.kt:93:30 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/transformers/OcrTransformer.kt:110:39 Unresolved reference 'customHeaders'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/ai/transformers/OcrTransformer.kt:111:36 Unresolved reference 'customBodies'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/DefaultSettings.kt:10:14 Conflicting declarations:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/DefaultSettings.kt:11:14 Conflicting declarations:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/DefaultSettings.kt:13:14 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/DefaultSettings.kt:38:5 Conflicting declarations:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/DefaultSettings.kt:41:14 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/DefaultSettings.kt:46:5 Conflicting declarations:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:370:2 Cannot access 'typealias Serializable = Serializable': it is internal in file.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:370:2 Illegal annotation class 'Serializable'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:371:12 Redeclaration:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:375:27 Unresolved reference 'PresetThemes'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:375:27 Cannot infer type for type parameter 'V'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:375:43 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:376:28 Unresolved reference 'CustomTheme'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:376:43 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:385:31 Unresolved reference 'DEFAULT_TITLE_PROMPT'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:387:35 Unresolved reference 'DEFAULT_TRANSLATION_PROMPT'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:390:36 Unresolved reference 'DEFAULT_SUGGESTION_PROMPT'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:392:29 Unresolved reference 'DEFAULT_OCR_PROMPT'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:394:34 Unresolved reference 'DEFAULT_COMPRESS_PROMPT'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:395:29 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:396:25 Unresolved reference 'ProviderSetting'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:397:39 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:398:29 Unresolved reference 'Tag'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:398:36 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:399:30 Unresolved reference 'SearchServiceOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:399:54 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:399:61 Unresolved reference 'SearchServiceOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:400:30 Unresolved reference 'SearchCommonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:400:52 Unresolved reference 'SearchCommonOptions'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:402:26 Unresolved reference 'McpServerConfig'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:402:45 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:404:19 Unresolved reference 'S3Config'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:404:30 Unresolved reference 'S3Config'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:405:28 Unresolved reference 'TTSProviderSetting'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:405:50 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:406:39 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:408:28 Unresolved reference 'ASRProviderSetting'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:408:50 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:410:30 Unresolved reference 'PromptInjection'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:410:63 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:411:25 Unresolved reference 'Lorebook'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:411:37 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:412:29 Unresolved reference 'QuickMessage'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:412:45 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:433:2 Cannot access 'typealias Serializable = Serializable': it is internal in file.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:433:2 Illegal annotation class 'Serializable'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:434:12 Redeclaration:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:442:2 Cannot access 'typealias Serializable = Serializable': it is internal in file.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:442:2 Illegal annotation class 'Serializable'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:443:12 Redeclaration:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:444:6 Unresolved reference 'SerialName'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:446:6 Unresolved reference 'SerialName'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:448:6 Unresolved reference 'SerialName'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:451:6 Unresolved reference 'SerialName'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:455:2 Cannot access 'typealias Serializable = Serializable': it is internal in file.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:455:2 Illegal annotation class 'Serializable'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:456:12 Redeclaration:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:457:21 Unresolved reference 'Avatar'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:457:30 Unresolved reference 'Avatar'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:496:2 Cannot access 'typealias Serializable = Serializable': it is internal in file.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:496:2 Illegal annotation class 'Serializable'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:497:12 Redeclaration:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:507:6 Cannot access 'typealias Serializable = Serializable': it is internal in file.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:507:6 Illegal annotation class 'Serializable'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:514:2 Cannot access 'typealias Serializable = Serializable': it is internal in file.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:514:2 Illegal annotation class 'Serializable'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:515:12 Redeclaration:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:521:1 Conflicting overloads:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:521:44 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:521:44 Candidate 'fun <T> Iterable<T>.all(predicate: (T) -> Boolean): Boolean' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: ProviderSetting)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:521:48 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:521:53 Unresolved reference 'models'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:523:1 Conflicting overloads:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:523:66 Unresolved reference 'Model'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:525:18 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:526:22 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:529:10 Unresolved reference 'ProviderSetting'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:529:54 Unresolved reference 'Model'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:530:20 Unresolved reference 'ProviderSetting'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:531:17 Unresolved reference 'models'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:531:34 Cannot infer type for value parameter 'model'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:532:23 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:533:17 'return' is prohibited here.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:540:1 Conflicting overloads:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:540:37 Unresolved reference 'Model'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:541:12 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:541:31 Overload resolution ambiguity between candidates:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:541:53 Unresolved reference 'chatModelId'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:544:1 Conflicting overloads:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:548:1 Conflicting overloads:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:552:1 Conflicting overloads:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:553:19 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:553:19 Candidate 'fun <T> Iterable<T>.filter(predicate: (T) -> Boolean): List<T>' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: QuickMessage)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:553:26 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:553:31 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:555:1 Conflicting overloads:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:555:40 Unresolved reference 'TTSProviderSetting'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:556:35 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:557:22 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:557:22 Candidate 'fun <T> Iterable<T>.find(predicate: (T) -> Boolean): T?' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: TTSProviderSetting)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:557:27 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:557:32 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:558:23 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:558:23 Candidate 'fun <T> List<T>.firstOrNull(): T?' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: TTSProviderSetting)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:561:1 Conflicting overloads:
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:561:40 Unresolved reference 'ASRProviderSetting'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:562:35 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:563:22 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:563:22 Candidate 'fun <T> Iterable<T>.find(predicate: (T) -> Boolean): T?' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: ASRProviderSetting)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:563:27 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:563:32 Unresolved reference 'id'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:564:23 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:564:23 Candidate 'fun <T> List<T>.firstOrNull(): T?' is inapplicable because of a receiver type mismatch. Actual receiver type is 'List<??? (Unresolved qualified name: ASRProviderSetting)>'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:567:5 Unresolved reference 'Model'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:567:40 Unresolved reference 'ProviderSetting'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:567:91 Unresolved reference 'ProviderSetting'.
-e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt:568:20 Unresolved reference 'Model'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/service/BotAiBridge.kt:121:22 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/service/BotAiBridge.kt:122:25 Unresolved reference 'saveConversation' on receiver of type 'ChatService'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/service/DailySummaryService.kt:251:38 Unresolved reference 'small_icon'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/service/DailySummaryService.kt:252:14 Unresolved reference 'setPriority'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/service/ProactiveMessageService.kt:423:22 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/service/ProactiveMessageService.kt:424:25 Unresolved reference 'saveConversation' on receiver of type 'ChatService'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/data/service/ProactiveMessageService.kt:425:15 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/di/AppModule.kt:12:38 Conflicting import: imported name 'AppEventBus' is ambiguous.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/di/AppModule.kt:16:38 Conflicting import: imported name 'AppEventBus' is ambiguous.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/di/RepositoryModule.kt:122:5 'fun <reified T> single(qualifier: Qualifier? = ..., createdAtStart: Boolean = ..., noinline definition: Scope.(ParametersHolder) -> T): KoinDefinition<T>' cannot be called in this context with an implicit receiver. Use an explicit receiver if necessary.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/di/RepositoryModule.kt:125:2 Syntax error: Expecting '}'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginLoader.kt:226:35 'when' expression must be exhaustive. Add the 'is ChatGPT', 'is Grok' branches or an 'else' branch.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginLoader.kt:231:34 'when' expression must be exhaustive. Add the 'is ChatGPT', 'is Grok' branches or an 'else' branch.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:11:12 Unresolved reference 'whl'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:12:12 Unresolved reference 'whl'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:13:12 Unresolved reference 'whl'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:60:33 Unresolved reference 'QuickJSContext'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:72:26 Unresolved reference 'QuickJSContext'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:72:50 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:72:56 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:75:13 Unresolved reference 'setConsole'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:75:33 Unresolved reference 'QuickJSContext'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:83:13 Unresolved reference 'evaluate'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:270:13 Unresolved reference 'getGlobalObject'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:270:60 Unresolved reference 'JSCallFunction'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:270:77 Cannot infer type for value parameter 'args'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:271:27 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:272:35 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:282:13 Unresolved reference 'getGlobalObject'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:282:65 Unresolved reference 'JSCallFunction'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:282:82 Cannot infer type for value parameter 'args'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:283:30 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:284:34 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:294:13 Unresolved reference 'getGlobalObject'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:294:66 Unresolved reference 'JSCallFunction'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:294:83 Cannot infer type for value parameter 'args'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:295:30 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:296:34 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:306:13 Unresolved reference 'getGlobalObject'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:306:64 Unresolved reference 'JSCallFunction'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:306:81 Cannot infer type for value parameter 'args'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:307:30 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:308:34 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:521:19 Unresolved reference 'evaluate'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:524:40 Unresolved reference 'evaluate'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:525:73 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:525:73 'val <T : Any> KClass<T>.javaClass: Class<KClass<T>>' is deprecated. Use 'java' property to get Java class corresponding to this Kotlin class or cast this instance to Any if you really want to get the runtime Java class of this implementation of KClass.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:561:20 Unresolved reference 'QuickJSObject'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:562:47 Unresolved reference 'evaluate'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:565:45 Unresolved reference 'evaluate'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:573:76 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:573:76 'val <T : Any> KClass<T>.javaClass: Class<KClass<T>>' is deprecated. Use 'java' property to get Java class corresponding to this Kotlin class or cast this instance to Any if you really want to get the runtime Java class of this implementation of KClass.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:582:43 Unresolved reference 'evaluate'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:628:36 Unresolved reference 'evaluate'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:638:20 Unresolved reference 'QuickJSObject'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:639:38 Unresolved reference 'stringify' on receiver of type 'Any'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:739:19 Unresolved reference 'evaluate'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/loader/PluginSandbox.kt:748:25 Unresolved reference 'destroy'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/webview/MusicPlayerService.kt:373:38 Unresolved reference 'small_icon'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/webview/MusicPlayerService.kt:374:14 Unresolved reference 'setContentIntent'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/webview/PomodoroTimerService.kt:305:38 Unresolved reference 'small_icon'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/plugin/webview/PomodoroTimerService.kt:306:14 Unresolved reference 'setContentTitle'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/service/VoiceCallService.kt:649:38 Unresolved reference 'small_icon'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/service/VoiceCallService.kt:650:14 Unresolved reference 'setOngoing'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:121:9 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:121:23 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:5 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:6 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:7 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:11 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:12 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:28 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:29 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:32 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:33 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:34 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:46 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:46 Function declaration must have a name.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt:122:48 Unresolved reference 'it'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt:170:16 Return type mismatch: expected 'ASRController?', actual 'Any'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt:171:13 'when' expression must be exhaustive. Add the 'is DeepSeek' branch or an 'else' branch.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt:201:13 Syntax error: Expecting an element.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt:201:44 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt:201:47 Argument type mismatch: actual type is '() -> ??? (Unknown lambda return type)', but 'ASRController?' was expected.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt:202:30 Unresolved reference 'apiKey' on receiver of type 'ASRProviderSetting'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt:202:48 'return' is prohibited here.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt:203:60 Argument type mismatch: actual type is 'ASRProviderSetting', but 'ASRProviderSetting.DeepSeek' was expected.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantLocalToolPage.kt:291:21 Unresolved reference 'Switch'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantLocalToolPage.kt:293:88 Unresolved reference 'it'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:457:33 Unresolved reference 'delay'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:457:43 Unresolved reference 'milliseconds' on receiver of type 'Int'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:747:13 No value passed for parameter 'shapes'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:749:21 Unresolved reference 'onClickMenu'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:751:13 Unresolved reference 'ChatTopBarCapsule'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:752:17 'val' cannot be reassigned.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:752:17 Only expressions are allowed in this context.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:752:38 Syntax error: Expecting ')'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:753:17 No parameter with name 'displaySetting' found.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt:754:17 No parameter with name 'showBackground' found.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SecuritySettingPage.kt:53:82 Argument type mismatch: actual type is 'Settings', but '(Settings) -> Settings' was expected.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingAmapSection.kt:18:18 Unresolved reference 'sonner'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingAmapSection.kt:52:62 Unresolved reference 'ToastType'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingSupabaseSection.kt:20:18 Unresolved reference 'sonner'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingSupabaseSection.kt:86:66 Unresolved reference 'ToastType'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingSupabaseSection.kt:88:71 Unresolved reference 'ToastType'.
+e: file:///home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingSystemToolsPage.kt:66:13 Argument type mismatch: actual type is 'Settings', but '(Settings) -> Settings' was expected.
 --- tail ---
 > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: CONFLICTING_IMPORT
+   > Kotlin compiler: NAMED_PARAMETER_NOT_FOUND
        Kotlin compiler error
-         Conflicting import: imported name 'SettingsStore' is ambiguous.
-         Location: /home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt line 29
+         No parameter with name 'darkTheme' found.
+         Location: /home/runner/work/rikkahub/rikkahub/app/src/main/java/me/rerere/rikkahub/RouteActivity.kt line 384
 
 * Try:
 > Run with --info or --debug option to get more log output.
@@ -460,7 +272,7 @@ Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionExcept
 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
 	... 30 more
-Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Conflicting import: imported name 'SettingsStore' is ambiguous.
+Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: No parameter with name 'darkTheme' found.
 	at org.jetbrains.kotlin.gradle.plugin.diagnostics.DefaultCompilerDiagnosticsProblemsReporter.reportCompilerMessage(CompilerDiagnosticsProblemsReporter.kt:63)
 	at org.jetbrains.kotlin.compilerRunner.btapi.ProblemsApiCompilerMessageRenderer.replayTo(ProblemsApiCompilerMessageRenderer.kt:88)
 	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:251)
@@ -497,6 +309,6 @@ Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Conflict
 	... 2 more
 
 
-BUILD FAILED in 4m 38s
+BUILD FAILED in 5m 7s
 129 actionable tasks: 129 executed
 Configuration cache entry stored.

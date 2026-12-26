@@ -13,9 +13,11 @@ import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -23,8 +25,11 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import me.rerere.ai.core.MessageRole
+import me.rerere.ai.provider.Provider
 import me.rerere.ai.provider.ProviderManager
+import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.provider.TextGenerationParams
+import me.rerere.ai.provider.TextGenerationResult
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.rikkahub.RouteActivity
@@ -40,6 +45,7 @@ import me.rerere.rikkahub.data.repository.ConversationRepository
 import me.rerere.rikkahub.service.ChatService
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import java.io.IOException
 import java.text.SimpleDateFormat
 import java.time.Instant
 import java.util.Calendar
@@ -85,7 +91,20 @@ object ProactiveMessageScheduler {
             cancel(context)
             return
         }
+        scheduleAt(context, triggerAt)
+        val gapMinutes = ((triggerAt - System.currentTimeMillis()) / 60_000L).coerceAtLeast(0L)
+        Log.d(TAG, "next proactive message in $gapMinutes minute(s)")
+    }
 
+    /**
+     * 网络抖了一下没发出去，过几分钟再试一次，不用等到下一个大间隔。
+     */
+    fun scheduleRetry(context: Context, delayMs: Long) {
+        scheduleAt(context, System.currentTimeMillis() + delayMs.coerceAtLeast(30_000L))
+        Log.d(TAG, "retry scheduled in ${delayMs / 1000}s")
+    }
+
+    private fun scheduleAt(context: Context, triggerAt: Long) {
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit()
             .putLong(KEY_NEXT_TRIGGER, triggerAt)
@@ -101,10 +120,8 @@ object ProactiveMessageScheduler {
             }
         } catch (e: Exception) {
             Log.w(TAG, "exact alarm failed, fallback to inexact", e)
-            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pending)
+            runCatching { alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pending) }
         }
-        val gapMinutes = ((triggerAt - System.currentTimeMillis()) / 60_000L).coerceAtLeast(0L)
-        Log.d(TAG, "next proactive message in $gapMinutes minute(s)")
 
         // WorkManager 兜底：闹钟被系统压住时，JobScheduler 还能把它叫起来
         runCatching { ProactiveMessageWorker.scheduleAt(context, triggerAt) }
@@ -232,11 +249,18 @@ class ProactiveMessageTriggerService : Service(), KoinComponent {
         val deviceEventContext = intent?.getStringExtra(ProactiveMessageScheduler.EXTRA_DEVICE_EVENT_CONTEXT)
         startForeground(FOREGROUND_ID, buildForegroundNotification())
         CoroutineScope(Dispatchers.IO).launch {
+            var retryLater = false
             try {
                 runTrigger(force, deviceEventContext)
             } catch (e: Exception) {
                 Log.e(TAG, "proactive trigger failed", e)
-                notifyFailure(e)
+                if (isTransientNetworkError(e)) {
+                    // 半夜息屏掉个网很正常，别弹红字吓她，过几分钟自己再试。
+                    retryLater = true
+                    Log.w(TAG, "transient network error, retry in a few minutes")
+                } else {
+                    notifyFailure(e)
+                }
             } finally {
                 withContext(NonCancellable) {
                     val setting = ProactiveMessageStore.load(this@ProactiveMessageTriggerService)
@@ -245,6 +269,12 @@ class ProactiveMessageTriggerService : Service(), KoinComponent {
                             this@ProactiveMessageTriggerService,
                             setting
                         )
+                        if (retryLater) {
+                            ProactiveMessageScheduler.scheduleRetry(
+                                this@ProactiveMessageTriggerService,
+                                3 * 60_000L
+                            )
+                        }
                     }
                 }
                 stopSelf()
@@ -382,7 +412,10 @@ class ProactiveMessageTriggerService : Service(), KoinComponent {
             reasoningLevel = assistant.reasoningLevel
         )
 
-        val result = provider.generateText(providerSetting, messages, params)
+        // 半夜息屏掉一次网就白跑一趟太亏，这里自己重试三次。
+        val result = withRetry {
+            provider.generateText(providerSetting, messages, params)
+        }
         val raw = result.message.parts
             .filterIsInstance<UIMessagePart.Text>()
             .joinToString("") { part -> part.text }
@@ -417,6 +450,43 @@ class ProactiveMessageTriggerService : Service(), KoinComponent {
             )
         }
         Log.d(TAG, "proactive message delivered: ${replyText.take(60)}")
+    }
+
+    /**
+     * 生成文本，中途断了就等一会儿再试，一共三次。
+     */
+    private suspend fun <T> withRetry(block: suspend () -> T): T {
+        val waits = longArrayOf(0L, 5_000L, 15_000L)
+        var lastError: Throwable? = null
+        for ((index, wait) in waits.withIndex()) {
+            if (wait > 0L) delay(wait)
+            try {
+                return block()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                lastError = e
+                Log.w(
+                    TAG,
+                    "attempt ${index + 1}/${waits.size} failed: ${e::class.java.simpleName}: ${e.message}"
+                )
+            }
+        }
+        throw lastError ?: IllegalStateException("generate failed")
+    }
+
+    /**
+     * 网络类的错误：掉网、连接被掐、超时。这种不弹错误通知，等会儿重试就好。
+     */
+    private fun isTransientNetworkError(error: Throwable): Boolean {
+        var current: Throwable? = error
+        var depth = 0
+        while (current != null && depth < 8) {
+            if (current is IOException) return true
+            current = current.cause
+            depth++
+        }
+        return false
     }
 
     /**

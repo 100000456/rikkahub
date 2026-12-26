@@ -70,6 +70,30 @@ jobs:
           git commit -m "应用名改成 Tuzi" || true
           git push origin HEAD:master || (git pull --rebase origin master && git push origin HEAD:master)
 
+      - name: Add SiliconFlow ASR type to speech page
+        run: |
+          set -u
+          python3 - <<'PY_EOF'
+          path = 'app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingSpeechPage.kt'
+          src = open(path, encoding='utf-8').read()
+          if 'ASRProviderSetting.SiliconFlow()' not in src:
+              needle = '{ ASRProviderSetting.OpenAIRealtime() },'
+              if needle in src:
+                  src = src.replace(needle, needle + '\n            { ASRProviderSetting.SiliconFlow() },', 1)
+                  open(path, 'w', encoding='utf-8').write(src)
+                  print('patched')
+              else:
+                  print('needle not found')
+          else:
+              print('already patched')
+          PY_EOF
+          git diff --stat || true
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "语音识别：新建列表补上硅基流动" || true
+          git push origin HEAD:master || (git pull --rebase origin master && git push origin HEAD:master)
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
@@ -209,4 +233,4 @@ jobs:
             基于 RikkaHub 源码，包名和签名跟开发版一致，可以直接覆盖安装，数据不丢。
           files: app/build/outputs/apk/release/*.apk
 
-# rebuild marker: 2026-12-27T03:20+08:00 主动消息断线重试 + 语音识别补上硅基流动，重编正式包
+# rebuild marker: 2026-12-27T03:30+08:00 补语音识别配置面板+新建列表，重编正式包

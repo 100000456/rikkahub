@@ -1,0 +1,117 @@
+=== merge report ===
+merge-base=8e304bb1cc641e4ea772869ab9fb8c5b9b71cffb
+upstream_ahead=410
+we_ahead=232
+upstream_changed_files=1374
+our_changed_files=249
+CONFLICT (modify/delete): .github/workflows/daily-build.yml deleted in HEAD and modified in 3.4.1.  Version 3.4.1 of .github/workflows/daily-build.yml left in tree.
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+CONFLICT (modify/delete): README_ZH_CN.md deleted in HEAD and modified in 3.4.1.  Version 3.4.1 of README_ZH_CN.md left in tree.
+CONFLICT (modify/delete): README_ZH_TW.md deleted in HEAD and modified in 3.4.1.  Version 3.4.1 of README_ZH_TW.md left in tree.
+Auto-merging ai/src/main/java/me/rerere/ai/provider/providers/openai/ChatCompletionsAPI.kt
+CONFLICT (content): Merge conflict in ai/src/main/java/me/rerere/ai/provider/providers/openai/ChatCompletionsAPI.kt
+Auto-merging app/build.gradle.kts
+CONFLICT (content): Merge conflict in app/build.gradle.kts
+Auto-merging app/schemas/me.rerere.rikkahub.data.db.AppDatabase/26.json
+CONFLICT (add/add): Merge conflict in app/schemas/me.rerere.rikkahub.data.db.AppDatabase/26.json
+Auto-merging app/schemas/me.rerere.rikkahub.data.db.AppDatabase/27.json
+CONFLICT (add/add): Merge conflict in app/schemas/me.rerere.rikkahub.data.db.AppDatabase/27.json
+CONFLICT (modify/delete): app/src/debug/res/mipmap-anydpi-v26/ic_launcher.xml deleted in 3.4.1 and modified in HEAD.  Version HEAD of app/src/debug/res/mipmap-anydpi-v26/ic_launcher.xml left in tree.
+Auto-merging app/src/main/AndroidManifest.xml
+Auto-merging app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/RouteActivity.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/RouteActivity.kt
+CONFLICT (modify/delete): app/src/main/java/me/rerere/rikkahub/data/ai/GenerationLoop.kt deleted in 3.4.1 and modified in HEAD.  Version HEAD of app/src/main/java/me/rerere/rikkahub/data/ai/GenerationLoop.kt left in tree.
+Auto-merging app/src/main/java/me/rerere/rikkahub/data/ai/tools/ChatToolFactory.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/data/ai/tools/ChatToolFactory.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/LocalToolOption.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/LocalToolOption.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/LocalTools.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/LocalTools.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/data/db/AppDatabase.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/data/db/AppDatabase.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/di/AppModule.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/di/AppModule.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/di/RepositoryModule.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/di/RepositoryModule.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/di/ViewModelModule.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantLocalToolPage.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantLocalToolPage.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt
+Auto-merging app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingPage.kt
+CONFLICT (content): Merge conflict in app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingPage.kt
+Auto-merging app/src/main/res/values-ja/strings.xml
+Auto-merging app/src/main/res/values-ko-rKR/strings.xml
+Auto-merging app/src/main/res/values-ru/strings.xml
+Auto-merging app/src/main/res/values-zh-rTW/strings.xml
+Auto-merging app/src/main/res/values-zh/strings.xml
+Auto-merging app/src/main/res/values/strings.xml
+Automatic merge failed; fix conflicts and then commit the result.
+EXIT=1
+--- conflicted list ---
+.github/workflows/daily-build.yml
+README.md
+README_ZH_CN.md
+README_ZH_TW.md
+ai/src/main/java/me/rerere/ai/provider/providers/openai/ChatCompletionsAPI.kt
+app/build.gradle.kts
+app/schemas/me.rerere.rikkahub.data.db.AppDatabase/26.json
+app/schemas/me.rerere.rikkahub.data.db.AppDatabase/27.json
+app/src/debug/res/mipmap-anydpi-v26/ic_launcher.xml
+app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt
+app/src/main/java/me/rerere/rikkahub/RouteActivity.kt
+app/src/main/java/me/rerere/rikkahub/data/ai/GenerationLoop.kt
+app/src/main/java/me/rerere/rikkahub/data/ai/tools/ChatToolFactory.kt
+app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/LocalToolOption.kt
+app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/LocalTools.kt
+app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt
+app/src/main/java/me/rerere/rikkahub/data/db/AppDatabase.kt
+app/src/main/java/me/rerere/rikkahub/di/AppModule.kt
+app/src/main/java/me/rerere/rikkahub/di/RepositoryModule.kt
+app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt
+app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt
+app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantLocalToolPage.kt
+app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt
+app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingPage.kt
+
+--- conflicted files: hunk count + file ---
+40 hunks | 1242 lines | app/src/main/java/me/rerere/rikkahub/RouteActivity.kt
+14 hunks | 1102 lines | app/schemas/me.rerere.rikkahub.data.db.AppDatabase/27.json
+11 hunks | 956 lines | app/schemas/me.rerere.rikkahub.data.db.AppDatabase/26.json
+7 hunks | 449 lines | app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt
+5 hunks | 900 lines | app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt
+5 hunks | 208 lines | README.md
+5 hunks | 157 lines | app/src/main/java/me/rerere/rikkahub/data/db/AppDatabase.kt
+4 hunks | 904 lines | ai/src/main/java/me/rerere/ai/provider/providers/openai/ChatCompletionsAPI.kt
+3 hunks | 134 lines | app/src/main/java/me/rerere/rikkahub/di/RepositoryModule.kt
+2 hunks | 388 lines | app/build.gradle.kts
+2 hunks | 257 lines | app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/LocalTools.kt
+2 hunks | 202 lines | app/src/main/java/me/rerere/rikkahub/data/ai/tools/ChatToolFactory.kt
+1 hunks | 642 lines | app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt
+1 hunks | 586 lines | app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingPage.kt
+1 hunks | 328 lines | app/src/main/java/me/rerere/rikkahub/ui/pages/assistant/detail/AssistantLocalToolPage.kt
+1 hunks | 249 lines | app/src/main/java/me/rerere/rikkahub/di/AppModule.kt
+1 hunks | 210 lines | app/src/main/java/me/rerere/rikkahub/ui/hooks/ASR.kt
+1 hunks | 206 lines | app/src/main/java/me/rerere/rikkahub/ui/components/message/tools/ToolUI.kt
+1 hunks | 120 lines | app/src/main/java/me/rerere/rikkahub/data/ai/tools/local/LocalToolOption.kt
+0 hunks | 6 lines | app/src/debug/res/mipmap-anydpi-v26/ic_launcher.xml
+0 hunks | 586 lines | app/src/main/java/me/rerere/rikkahub/data/ai/GenerationLoop.kt
+0 hunks | 113 lines | .github/workflows/daily-build.yml
+0 hunks | 103 lines | README_ZH_CN.md
+0 hunks | 102 lines | README_ZH_TW.md
+0
+0
+0
+0
+0
+
+--- our own custom files (not touched by upstream) ---

@@ -25,7 +25,6 @@ import me.rerere.rikkahub.data.db.entity.FolderEntity
 import me.rerere.rikkahub.data.db.entity.GenMediaEntity
 import me.rerere.rikkahub.data.db.entity.ManagedFileEntity
 import me.rerere.rikkahub.data.db.entity.MemoryBankEntity
-import me.rerere.rikkahub.data.db.entity.MemoryEntity
 import me.rerere.rikkahub.data.db.entity.MediaCreationNodeEntity
 import me.rerere.rikkahub.data.db.entity.MediaCreationRecordEntity
 import me.rerere.rikkahub.data.db.entity.MediaCreationSessionEntity
@@ -58,8 +57,6 @@ import me.rerere.rikkahub.utils.JsonInstant
         SecurityAuditEntity::class,
         me.rerere.rikkahub.workflow.db.WorkflowEntity::class,
         me.rerere.rikkahub.workflow.db.WorkflowRunEntity::class,
-    ],
-    version = 27,
         MediaCreationSessionEntity::class,
         MediaCreationNodeEntity::class,
         MediaCreationRecordEntity::class,
@@ -122,6 +119,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun workflowDao(): me.rerere.rikkahub.workflow.db.WorkflowDao
 
     abstract fun workflowRunDao(): me.rerere.rikkahub.workflow.db.WorkflowRunDao
+
     abstract fun mediaCreationDao(): MediaCreationDAO
 
     abstract fun translationHistoryDao(): TranslationHistoryDAO

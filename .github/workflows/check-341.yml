@@ -3,8 +3,8 @@ name: Check 341 Compile
 on:
   workflow_dispatch:
   push:
-    paths:
-      - '.github/workflows/check-341.yml'
+    branches:
+      - merge-341
 
 jobs:
   build:
@@ -126,4 +126,4 @@ jobs:
           git commit -m "ci: 341 compile ok" || true
           git push origin HEAD:merge-341 || true
 
-# marker 2026-12-26 19:05 (after chat api patch)
+# 现在改成：任何推送到 merge-341 都会自动跑一轮编译检查

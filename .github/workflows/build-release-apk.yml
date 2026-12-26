@@ -233,4 +233,4 @@ jobs:
             基于 RikkaHub 源码，包名和签名跟开发版一致，可以直接覆盖安装，数据不丢。
           files: app/build/outputs/apk/release/*.apk
 
-# rebuild marker: 2026-12-27T03:30+08:00 补语音识别配置面板+新建列表，重编正式包
+# rebuild marker: 2026-12-27T03:40+08:00 修语音识别状态字段，重编正式包

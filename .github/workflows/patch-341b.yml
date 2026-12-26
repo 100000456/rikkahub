@@ -105,7 +105,7 @@ jobs:
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
           git add -A
-          git commit -m "fix: RouteActivity 并集冲突清理（重复 screen/entry/metadata 去掉）" || true
+          git commit -m "fix: RouteActivity 并集冲突清理 v2" || true
           git push origin HEAD:merge-341
 
-# marker 2026-12-26 19:22 v2
+# marker 2026-12-26 19:25 v3

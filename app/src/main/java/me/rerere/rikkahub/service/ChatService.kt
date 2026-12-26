@@ -381,6 +381,17 @@ class ChatService(
             session.flush().also { dispatchInbox(conversationId) }
         }
 
+    /**
+     * 给外部服务（主动消息、机器人桥）用的写回入口：直接给整份会话，
+     * 内存里那份和数据库一起更新，聊天页当场就能看到。
+     */
+    suspend fun saveConversation(conversationId: Uuid, conversation: Conversation) {
+        withLoadedSession(conversationId) { session ->
+            session.update { conversation }
+            session.flush()
+        }
+    }
+
     // 只删上次落库时引用、这次落库不再引用的文件；只在内存里出现过的文件宁可漏删也不误删
     private fun deleteUnreferencedFiles(previous: Conversation, current: Conversation) {
         val session = sessionManager.get(current.id)

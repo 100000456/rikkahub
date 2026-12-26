@@ -391,6 +391,7 @@ private fun AddASRProviderButton(onAdd: (ASRProviderSetting) -> Unit) {
     val factories = remember {
         listOf<() -> ASRProviderSetting>(
             { ASRProviderSetting.OpenAIRealtime() },
+            { ASRProviderSetting.SiliconFlow() },
             { ASRProviderSetting.DashScope() },
             { ASRProviderSetting.Volcengine() },
             { ASRProviderSetting.MiMo() },

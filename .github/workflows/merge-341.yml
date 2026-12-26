@@ -1,0 +1,46 @@
+name: Merge 3.4.1 Union
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/merge-341.yml'
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: master
+
+      - name: git setup
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git remote add upstream https://github.com/rikkahub/rikkahub.git || true
+          git fetch upstream --tags --prune
+
+      - name: Merge 3.4.1
+        run: |
+          set +e
+          git checkout -B merge-341
+          git merge 3.4.1 --no-commit --no-ff
+          echo "merge_exit=$?"
+
+      - name: Resolve (union)
+        run: python3 ci/union_merge.py
+
+      - name: Commit
+        run: |
+          git add -A
+          git commit -m "merge: 上游 3.4.1（冲突文件按并集自动解）" || echo "nothing"
+          git log --oneline -2
+
+      - name: Push branch
+        run: git push -f origin merge-341
+
+# marker 2026-12-26 17:45

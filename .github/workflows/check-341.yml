@@ -126,4 +126,4 @@ jobs:
           git commit -m "ci: 341 compile ok" || true
           git push origin HEAD:merge-341 || true
 
-# marker 2026-12-26 18:50 (add pnpm/node for :web:buildWebUi)
+# marker 2026-12-26 19:05 (after chat api patch)

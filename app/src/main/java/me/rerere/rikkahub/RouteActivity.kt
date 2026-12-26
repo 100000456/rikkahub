@@ -66,8 +66,6 @@ import com.dokar.sonner.rememberToasterState
 import kotlinx.serialization.Serializable
 import me.rerere.rikkahub.data.datastore.SettingsStore
 import me.rerere.rikkahub.data.datastore.getCurrentAssistant
-import me.rerere.ui.toast.Toaster
-import me.rerere.ui.toast.rememberToasterState
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import me.rerere.rikkahub.data.datastore.SettingsStore
@@ -427,7 +425,6 @@ class RouteActivity : ComponentActivity() {
                             rememberViewModelStoreNavEntryDecorator(),
                         ),
                         modifier = Modifier.fillMaxSize(),
-                        onBack = { backStack.removeLastOrNull() },
                         sceneStrategies = listOf(listDetailStrategy),
                         // 同一帧内连续两次返回时 NavDisplay 的返回状态还没更新，会多回调一次，不加判断会把栈弹空
                         onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
@@ -746,29 +743,21 @@ class RouteActivity : ComponentActivity() {
                                 SettingMediaProviderDetailPage(id = Uuid.parse(key.providerId))
                             }
 
-                            entry<Screen.SettingMcp> {
-                                SettingMcpPage()
-                            }
+
 
                             entry<Screen.SettingMcpDetail> { key ->
                                 SettingMcpDetailPage(id = Uuid.parse(key.serverId))
                             }
 
-                            entry<Screen.SettingDonate> {
-                                SettingDonatePage()
-                            }
+
 
                             entry<Screen.QuickStart> {
                                 QuickStartPage()
                             }
 
-                            entry<Screen.SettingFiles> {
-                                SettingFilesPage()
-                            }
 
-                            entry<Screen.SettingWeb> {
-                                SettingWebPage()
-                            }
+
+
 
                             entry<Screen.Debug> {
                                 DebugPage()
@@ -889,17 +878,6 @@ class RouteActivity : ComponentActivity() {
     }
 }
 
-sealed interface Screen : NavKey {
-                    Toaster(
-                        state = toastState,
-                        modifier = Modifier.align(Alignment.TopCenter),
-                    )
-                }
-            }
-        }
-    }
-}
-
 const val IM_MODE_PREFERENCE = "im_mode"
 
 sealed interface Screen : NavKey {
@@ -916,7 +894,6 @@ sealed interface Screen : NavKey {
         val id: String,
         val text: String? = null,
         val files: List<String> = emptyList(),
-        val nodeId: String? = null
         val nodeId: String? = null,
         // 会话还不存在时用哪个助手新建；为空则用当前助手，会话已存在时忽略
         val assistantId: String? = null,
@@ -1072,28 +1049,18 @@ sealed interface Screen : NavKey {
 
     @Serializable
     data class PluginWebView(val pluginId: String, val entryPath: String) : Screen
+
+    @Serializable
     data object SettingMedia : Screen
 
     @Serializable
     data class SettingMediaProviderDetail(val providerId: String) : Screen
 
     @Serializable
-    data object SettingMcp : Screen
-
-    @Serializable
     data class SettingMcpDetail(val serverId: String) : Screen
 
     @Serializable
-    data object SettingDonate : Screen
-
-    @Serializable
     data object QuickStart : Screen
-
-    @Serializable
-    data object SettingFiles : Screen
-
-    @Serializable
-    data object SettingWeb : Screen
 
     @Serializable
     data object Debug : Screen

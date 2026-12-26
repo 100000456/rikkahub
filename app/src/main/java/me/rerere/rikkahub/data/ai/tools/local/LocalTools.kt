@@ -92,6 +92,8 @@ class LocalTools(
 
     private val sshHostRepository by lazy {
         me.rerere.rikkahub.data.repository.SshHostRepository(context)
+    }
+
     val chartDisplayTool by lazy { buildChartDisplayTool() }
 
     val phoneUseTool by lazy {

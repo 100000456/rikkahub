@@ -1,6 +1,6 @@
 /**
  * Display settings
- * @see app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt - DisplaySetting
+ * @see app/src/main/java/me/rerere/rikkahub/data/datastore/Settings.kt - DisplaySetting
  */
 export interface DisplaySetting {
   userNickname: string;
@@ -14,8 +14,9 @@ export interface DisplaySetting {
   codeBlockAutoWrap: boolean;
   codeBlockAutoCollapse: boolean;
   showLineNumbers: boolean;
+  enableLatexRendering: boolean;
   sendOnEnter: boolean;
-  enableAutoScroll: boolean;
+  chatScrollMode: "pin_message" | "follow_reply";
   fontSizeRatio: number;
   pasteLongTextAsFile: boolean;
   pasteLongTextThreshold: number;
@@ -68,7 +69,6 @@ export interface AssistantProfile {
   mcpServers?: string[];
   modeInjectionIds?: string[];
   lorebookIds?: string[];
-  allowConversationPromptInjection?: boolean;
   allowConversationSystemPrompt?: boolean;
   name: string;
   avatar?: AssistantAvatar;
@@ -137,7 +137,7 @@ export interface SearchServiceOption {
 
 /**
  * App settings (streamed via SSE)
- * @see app/src/main/java/me/rerere/rikkahub/data/datastore/PreferencesStore.kt - Settings
+ * @see app/src/main/java/me/rerere/rikkahub/data/datastore/Settings.kt - Settings
  */
 export interface Settings {
   dynamicColor: boolean;

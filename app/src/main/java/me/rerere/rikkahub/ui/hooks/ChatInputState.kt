@@ -7,31 +7,71 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import me.rerere.ai.ui.UIMessagePart
+import me.rerere.rikkahub.data.model.ChatDraft
 import kotlin.uuid.Uuid
 
 class ChatInputState {
     val textContent = TextFieldState()
     var messageContent by mutableStateOf(listOf<UIMessagePart>())
     var editingMessage by mutableStateOf<Uuid?>(null)
-    private var editingParts: List<UIMessagePart>? = null
+
+    /** 编辑中的消息允许改思考内容时不为 null，见 [setContents] */
+    var editingReasoning by mutableStateOf<TextFieldState?>(null)
+        private set
+    private var editingParts by mutableStateOf<List<UIMessagePart>?>(null)
     private var editingAttachmentUrls: Set<String> = emptySet()
 
     fun clearInput() {
         textContent.setTextAndPlaceCursorAtEnd("")
         messageContent = emptyList()
         editingMessage = null
+        editingReasoning = null
         editingParts = null
         editingAttachmentUrls = emptySet()
     }
 
     fun isEditing() = editingMessage != null
 
+    /** 退出编辑，保留输入的文字和新加的附件；原消息的附件仍归原消息 */
+    fun exitEditing() {
+        val original = editingParts.orEmpty()
+        messageContent = messageContent.filter { it !in original }
+        editingMessage = null
+        editingReasoning = null
+        editingParts = null
+        editingAttachmentUrls = emptySet()
+    }
+
+    fun toDraft(): ChatDraft = ChatDraft(
+        text = textContent.text.toString(),
+        parts = messageContent,
+        editingMessageId = editingMessage,
+        editingParts = editingParts.takeIf { editingMessage != null },
+        editingReasoning = editingReasoning?.text?.toString(),
+    )
+
+    fun restoreDraft(draft: ChatDraft) {
+        textContent.setTextAndPlaceCursorAtEnd(draft.text)
+        messageContent = draft.parts
+        editingMessage = draft.editingMessageId
+        editingParts = draft.editingParts
+        editingAttachmentUrls = draft.editingParts.orEmpty().mapNotNull { it.attachmentUrlOrNull() }.toSet()
+        editingReasoning = draft.editingReasoning?.let { TextFieldState(it) }
+    }
+
     fun setMessageText(text: String) {
         textContent.setTextAndPlaceCursorAtEnd(text)
     }
 
+    // 追加到已有文本之后；已有内容且不以换行结尾时自动补一个换行
     fun appendText(content: String) {
-        textContent.setTextAndPlaceCursorAtEnd(textContent.text.toString() + content)
+        val current = textContent.text.toString()
+        val text = when {
+            current.isBlank() -> content
+            current.endsWith('\n') -> current + content
+            else -> current + "\n" + content
+        }
+        textContent.setTextAndPlaceCursorAtEnd(text)
     }
 
     fun setContents(contents: List<UIMessagePart>) {
@@ -42,7 +82,10 @@ class ChatInputState {
             ""
         }
         textContent.setTextAndPlaceCursorAtEnd(text)
-        messageContent = contents.filter { it !is UIMessagePart.Text }
+        val reasoning = contents.editableReasoningOrNull()
+        editingReasoning = reasoning?.let { TextFieldState(it.reasoning) }
+        messageContent =
+            contents.filter { it !is UIMessagePart.Text && (reasoning == null || it !is UIMessagePart.Reasoning) }
         editingParts = contents
         editingAttachmentUrls = contents.mapNotNull { it.attachmentUrlOrNull() }.toSet()
     }
@@ -67,6 +110,13 @@ class ChatInputState {
                         part is UIMessagePart.Text -> {
                             if (part.text.isNotBlank()) {
                                 merged.add(part)
+                            }
+                        }
+
+                        part is UIMessagePart.Reasoning && editingReasoning != null -> {
+                            val reasoning = editingReasoning!!.text.toString()
+                            if (reasoning.isNotBlank()) {
+                                merged.add(part.copy(reasoning = reasoning))
                             }
                         }
 
@@ -134,6 +184,16 @@ class ChatInputState {
         val url = part.attachmentUrlOrNull() ?: return false
         if (!url.startsWith("file:")) return false
         return !isEditing() || url !in editingAttachmentUrls
+    }
+
+    /**
+     * 只有一段思考加正文的消息才允许改思考内容。
+     * 带 metadata 的思考（Claude/Gemini 签名、OpenAI 加密内容等）回传时要和原文对得上，改了会失效或被拒，不允许编辑。
+     */
+    private fun List<UIMessagePart>.editableReasoningOrNull(): UIMessagePart.Reasoning? {
+        if (!all { it is UIMessagePart.Text || it is UIMessagePart.Reasoning }) return null
+        val reasoning = filterIsInstance<UIMessagePart.Reasoning>().singleOrNull() ?: return null
+        return reasoning.takeIf { it.metadata.isNullOrEmpty() }
     }
 
     private fun UIMessagePart.attachmentUrlOrNull(): String? {

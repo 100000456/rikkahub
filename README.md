@@ -7,6 +7,8 @@
 </div>
 
 A personal fork of RikkaHub. 中文在前，English below.
+A native Android LLM chat client that supports switching between different providers for
+conversations 🤖💬
 
 ---
 
@@ -68,6 +70,9 @@ Tuzi 是一个安卓上的 AI 聊天客户端。它基于 RikkaHub 二次开发�
 ### 许可
 
 本项目以 [GNU Affero General Public License v3.0](LICENSE) 许可发布。原项目版权归原作者所有，本仓库仅包含个人自用范围内的修改，并继续以 AGPL-3.0 开源。
+<div align="center">
+  <img src="docs/img/poster.png" alt="RikkaHub" width="800" />
+</div>
 
 ---
 
@@ -80,6 +85,19 @@ Tuzi is an Android AI chat client. It is a fork of RikkaHub, with parts of anoth
 This repository is a personal fork. It is not an official release, and it is not affiliated with the authors of RikkaHub or OrangeChat.
 
 ### Upstream projects
+> <a href="https://sub2api.sin.fan/?utm_source=github&utm_medium=sponsor&utm_campaign=rikkahub"><img src="docs/sponsors/miyu.png" alt="MIYU's AI" width="20" /></a> <b><a href="https://sub2api.sin.fan/?utm_source=github&utm_medium=sponsor&utm_campaign=rikkahub">MIYU's AI</a></b> · <sub>Sponsor</sub><br />
+> <sub><b>0.04 倍率不降智 GPT</b>，<b>0.65 倍率满血 CC Max</b>，散客可用。注册可申请试用额度 👉 <a href="https://sub2api.sin.fan/?utm_source=github&utm_medium=sponsor&utm_campaign=rikkahub">立即体验</a></sub>
+
+## 💖 Sponsors
+
+| Sponsor | Description |
+|:---:|:---|
+| <img src="docs/sponsors/yuncai.png" alt="云彩 AI" width="120" /><br /><b><a href="https://yuncai.chat/sign-up?utm_source=rik">云彩 AI☁️</a></b> | <b>云彩 AI — 让每一次心动，都在云彩相逢</b><br />站内主打 <b>AI RP（AI 角色扮演）</b>，稳定提供 <b>Claude、Gemini</b>，更有<b>自部署 DeepSeek 毫无限制</b>，畅聊无阻！价格实惠，<b>入站即送免费额度</b> 👉 <a href="https://yuncai.chat/sign-up?utm_source=rik">点击立即体验</a> |
+| <img src="docs/sponsors/cheapai.png" alt="CheapAI" width="50" /><br /><b><a href="https://cheapai.info/sign-up?utm_source=rik">CheapAI💸</a></b> | <b>CheapAI — 人如其名，把 API 价格打下来</b><br />独创<b>动态倍率</b>机制，随号池实时调价，花更少的钱跑更多 Token。预算有限直接冲高折扣的<b>跌破底价</b>；需要高稳也有<b>Pro / 官 Key 分组</b>可选，支持多种便捷支付 👉 <a href="https://cheapai.info/sign-up?utm_source=rik">立马省钱</a> |
+| <img src="docs/sponsors/sta1n.png" alt="STA1N API" width="50" /><br /><b><a href="https://sta1n.ai">STA1N API🍪</a></b> | 感谢<a href="https://sta1n.ai">STA1N API</a>对本项目的赞助！STA1N API 是一家专注于 RP（角色扮演）的 API 提供商。 |
+| <img src="docs/sponsors/api-mart.png" alt="APIMart" width="50" /><br /><b><a href="https://go.apimart.ai/gh-rikkahub">APIMart</a></b> | Thanks to APIMart for sponsoring this project! APIMart is a low-cost API platform for AI image & video generation — GPT-Image-2 from $0.006/image, 160+ images per dollar. One async API covers both image and video: submit a task, get an ID, fetch results via polling or callback. Batch tens of thousands of images without timeouts, switch models without changing code. Pay-as-you-go with no monthly fee — <a href="https://go.apimart.ai/gh-rikkahub">sign up here</a> to get started. |
+| <img src="docs/sponsors/naapi.png" alt="NaAPI 钠API" width="50" /><br /><b><a href="https://naapi.cc/register?aff=rikkahub">NaAPI 钠API</a></b> | 感谢<a href="https://naapi.cc/register?aff=rikkahub">NaAPI</a>（naapi.cc）对本项目的赞助！NaAPI 是一个兼容 OpenAI 的 LLM 网关，以优惠价格稳定提供 OpenAI、Anthropic、Google 等厂商的 300+ 款模型。只需一个 Base URL 和一个 Key 即可接入；多线路冗余、自动故障切换，长链路 SSE 不中断；严格按量付费，充值 1:1，无需订阅，无隐藏加价。 |
+| <img src="docs/sponsors/maru.png" alt="MaruCode" width="50" /><br /><b><a href="https://api.muteki.site/register?aff=Rikkahub&promo=Rikkahub">MaruCode</a></b> | <b><a href="https://api.muteki.site/register?aff=Rikkahub&promo=Rikkahub">MaruCode</a></b> 是一家偶尔做做慈善的小破站 API，自营号池，主要提供 Codex、Claude Code、GPT Image 等主流模型，支持 Websocket 协议，明码标价(Codex 0.25x, CC 1.5x)，透明汇率(1:1)，<a href="https://api.muteki.site/register?aff=Rikkahub&promo=Rikkahub">新用户注册送 2 刀</a>。<a href="https://images-2.muteki.site">生图工作台🖼️</a> |
 
 | Project | Description |
 | --- | --- |
@@ -91,6 +109,29 @@ Both upstream projects are open source, and this repository is released the same
 ### Features added on top of upstream
 
 Local tools (can be toggled together on the "System Tools" settings page):
+- 🎨 Material 3 Expressive design
+- 📦 Workspace: a proot-based Linux agent environment
+- 📱 Phone Use: let the AI operate your phone
+- 🎬 Media generation (image and video)
+- 🔄 Multiple AI Provider Support: custom API / URL / models (all OpenAI, Google, Anthropic compatible api)
+- 🖥️ Web access for multi-platform use
+- 🛠️ MCP and Skills support
+- 📝 Markdown Rendering (with code highlighting, Latex formulas, tables, Mermaid)
+- 🔍 Search capabilities (Exa, Tavily, Zhipu, LinkUp, Brave, Perplexity, etc.)
+- 🧩 Prompt variables (model name, time, etc.)
+- 🤳 QR code export and import for providers
+- 🤖 Agent customization
+- 🧠 File-based memory
+- 📝 AI Translation
+- 🌐 Custom HTTP request headers and request bodies
+- 💌 Silly Tavern character card import
+
+## ✨ Development
+
+> [!IMPORTANT]
+> This project does not accept pull requests (PRs).
+
+This project is developed using [Android Studio](https://developer.android.com/studio).
 
 - Alarm and countdown timer
 - Torch, volume, brightness, vibration, battery, storage, toast, keep screen awake
@@ -102,6 +143,17 @@ Local tools (can be toggled together on the "System Tools" settings page):
 - Location and explore nearby (requires location permission; optional Amap API key)
 
 Others:
+- [Kotlin](https://kotlinlang.org/) (Development language)
+- [Koin](https://insert-koin.io/) (Dependency Injection)
+- [Jetpack Compose](https://developer.android.com/jetpack/compose) (UI framework)
+- [DataStore](https://developer.android.com/topic/libraries/architecture/datastore) (Preference data
+  storage)
+- [Room](https://developer.android.com/training/data-storage/room) (Database)
+- [Coil](https://coil-kt.github.io/coil/) (Image loading)
+- [Material 3 Expressive](https://m3.material.io/) (UI design)
+- [Navigation 3](https://developer.android.com/guide/navigation/navigation-3) (Navigation)
+- [Okhttp](https://square.github.io/okhttp/) (HTTP client)
+- [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) (JSON serialization)
 
 - Keep-alive: a persistent notification, auto start on boot, and recovery after being killed; the notification text can be customized or rotated automatically
 - Proactive messages: send a message on fixed times or at random intervals
@@ -115,6 +167,10 @@ Planned ports: plugin system, workflows, memory bank.
 ### Build
 
 The repository ships two GitHub Actions workflows: `Build Debug APK` and `Build Release APK`. They can be triggered manually, and the artifacts are published on the Releases page.
+## 💰 Donate
+
+* [Ko-fi](https://ko-fi.com/reovodev)
+* [爱发电](https://afdian.com/a/reovo)
 
 For a local build, you need to provide your own `app/google-services.json` placeholder file, otherwise the Gradle configuration step will fail.
 

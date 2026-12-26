@@ -18,6 +18,7 @@ import me.rerere.asr.ASRController
 import me.rerere.asr.ASRProviderSetting
 import me.rerere.asr.ASRState
 import me.rerere.asr.providers.DashScopeASRController
+import me.rerere.asr.providers.DeepSeekASRController
 import me.rerere.asr.providers.MiMoASRController
 import me.rerere.asr.providers.OpenAIRealtimeASRController
 import me.rerere.asr.providers.StepASRController
@@ -196,6 +197,11 @@ internal class CustomAsrStateImpl(
         } catch (e: Exception) {
             Log.e(ASR_TAG, "createController: 创建 ASRController 失败", e)
             null
+
+            is ASRProviderSetting.DeepSeek -> {
+                if (provider.apiKey.isBlank()) return null
+                DeepSeekASRController(context, httpClient, provider)
+            }
         }
     }
 }

@@ -108,4 +108,10 @@ sealed class LocalToolOption {
     @Serializable
     @SerialName("voice_call")
     data object VoiceCall : LocalToolOption()
+    @SerialName("chart_display")
+    data object ChartDisplay : LocalToolOption()
+
+    @Serializable
+    @SerialName("phone_use")
+    data object PhoneUse : LocalToolOption()
 }

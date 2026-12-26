@@ -3,6 +3,7 @@ package me.rerere.rikkahub.ui.pages.extensions.workspace
 import android.content.Context
 import android.util.Log
 import com.termux.terminal.TerminalSession
+import com.termux.terminal.TerminalTransport
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -17,6 +18,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.rerere.rikkahub.AppScope
+import me.rerere.rikkahub.R
+import me.rerere.rikkahub.data.db.entity.WorkspaceEntity
+import me.rerere.rikkahub.data.repository.WorkspaceRepository
+import me.rerere.workspace.WorkspaceManager
+import me.rerere.workspace.WorkspaceMountUnavailableException
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -29,6 +35,8 @@ import java.util.concurrent.atomic.AtomicLong
 class WorkspaceTerminalSessionManager internal constructor(
     context: Context,
     private val appScope: AppScope,
+    private val workspaceManager: WorkspaceManager,
+    private val workspaceRepository: WorkspaceRepository,
 ) {
     private val appContext = context.applicationContext
     private val workspaceStates = MutableStateFlow<Map<String, WorkspaceTerminalTabsState>>(emptyMap())
@@ -40,12 +48,12 @@ class WorkspaceTerminalSessionManager internal constructor(
             .map { states -> states[root] ?: WorkspaceTerminalTabsState() }
             .distinctUntilChanged()
 
-    internal fun ensureSession(root: String, shellCompatibilityMode: Boolean) {
-        launchCreateTab(root = root, onlyIfEmpty = true, shellCompatibilityMode = shellCompatibilityMode)
+    internal fun ensureSession(workspace: WorkspaceEntity) {
+        launchCreateTab(workspace = workspace, onlyIfEmpty = true)
     }
 
-    internal fun createTab(root: String, shellCompatibilityMode: Boolean) {
-        launchCreateTab(root = root, onlyIfEmpty = false, shellCompatibilityMode = shellCompatibilityMode)
+    internal fun createTab(workspace: WorkspaceEntity) {
+        launchCreateTab(workspace = workspace, onlyIfEmpty = false)
     }
 
     internal fun selectTab(root: String, tabId: Long) {
@@ -98,13 +106,14 @@ class WorkspaceTerminalSessionManager internal constructor(
         }
     }
 
-    private fun launchCreateTab(root: String, onlyIfEmpty: Boolean, shellCompatibilityMode: Boolean) {
+    private fun launchCreateTab(workspace: WorkspaceEntity, onlyIfEmpty: Boolean) {
+        val root = workspace.root
         if (root in creationJobs) return
 
         lateinit var job: Job
         job = appScope.launch(start = CoroutineStart.LAZY) {
             try {
-                createTab(root = root, onlyIfEmpty = onlyIfEmpty, shellCompatibilityMode = shellCompatibilityMode)
+                createTab(cachedWorkspace = workspace, onlyIfEmpty = onlyIfEmpty)
             } finally {
                 creationJobs.remove(root, job)
             }
@@ -113,22 +122,29 @@ class WorkspaceTerminalSessionManager internal constructor(
         job.start()
     }
 
-    private suspend fun createTab(root: String, onlyIfEmpty: Boolean, shellCompatibilityMode: Boolean) = withContext(Dispatchers.Main.immediate) {
+    private suspend fun createTab(cachedWorkspace: WorkspaceEntity, onlyIfEmpty: Boolean) = withContext(
+        Dispatchers.Main.immediate
+    ) {
+        // 调用方拿到的可能是旧快照, 挂载表等配置以数据库为准
+        val workspace = workspaceRepository.getById(cachedWorkspace.id) ?: cachedWorkspace
+        val root = workspace.root
         val initialState = currentState(root)
         if (initialState.isCreating || (onlyIfEmpty && initialState.tabs.isNotEmpty())) {
             return@withContext
         }
-        updateState(root) { it.copy(isCreating = true) }
+        updateState(root) { it.copy(isCreating = true, errorMessage = null) }
 
-        val prepared = if (initialState.readiness == WorkspaceTerminalReadiness.Ready) {
+        // 不在本机 Rootfs 里运行的终端 (如远程) 无需准备, 连接在会话启动时建立
+        val prepared = if (!workspace.capabilities().rootfs ||
+            initialState.readiness == WorkspaceTerminalReadiness.Ready) {
             true
         } else {
             try {
                 withContext(Dispatchers.IO) {
-                    if (!workspaceRootfsReady(appContext, root)) {
+                    if (!workspaceManager.hasRootfs(root)) {
                         false
                     } else {
-                        prepareWorkspaceTerminalSession(appContext, root)
+                        workspaceManager.prepareTerminal(root, appContext.activeDnsServers())
                         true
                     }
                 }
@@ -157,19 +173,28 @@ class WorkspaceTerminalSessionManager internal constructor(
             onTitleUpdated = { title -> updateTitle(root, tabId, title) },
             onFinished = { markFinished(root = root, tabId = tabId) },
         )
-        val session = runCatching {
+        val result = runCatching {
             createWorkspaceTerminalSession(
-                context = appContext,
+                transport = terminalTransport(workspace),
                 root = root,
                 client = client,
-                shellCompatibilityMode = shellCompatibilityMode,
             )
         }.onFailure { error ->
             Log.e(TAG, "Failed to create terminal for workspace $root", error)
-        }.getOrNull()
+        }
+        val session = result.getOrNull()
 
         if (session == null) {
-            updateState(root) { it.copy(isCreating = false) }
+            // 例如工作区挂载的目录失效, 界面上要能看到原因
+            val message = when (val error = result.exceptionOrNull()) {
+                is WorkspaceMountUnavailableException -> appContext.getString(
+                    R.string.workspace_terminal_mounts_unavailable,
+                    error.targets.joinToString(),
+                )
+
+                else -> error?.message ?: appContext.getString(R.string.workspace_terminal_start_failed)
+            }
+            updateState(root) { it.copy(isCreating = false, errorMessage = message) }
             return@withContext
         }
 
@@ -189,6 +214,21 @@ class WorkspaceTerminalSessionManager internal constructor(
             )
         }
     }
+
+    private fun terminalTransport(workspace: WorkspaceEntity): TerminalTransport =
+        if (workspace.isSsh()) {
+            val settings = workspace.sshSettings() ?: error("SSH workspace config is missing: ${workspace.id}")
+            SshTerminalTransport(address = "${settings.username}@${settings.host}:${settings.port}") { columns, rows ->
+                workspaceRepository.openSshShell(workspace, columns, rows)
+            }
+        } else {
+            workspaceManager.terminalLaunch(
+                root = workspace.root,
+                shellCompatibilityMode = workspace.shellCompatibilityMode,
+                extraMounts = workspace.extraBindMounts(),
+            )?.toTransport()
+                ?: error("Interactive terminal is not supported")
+        }
 
     private fun updateTitle(root: String, tabId: Long, title: String?) {
         val normalizedTitle = title?.trim()?.takeIf { it.isNotEmpty() }
@@ -240,6 +280,8 @@ internal data class WorkspaceTerminalTabsState(
     val readiness: WorkspaceTerminalReadiness = WorkspaceTerminalReadiness.Loading,
     val isCreating: Boolean = false,
     val nextTabNumber: Int = 1,
+    /** 最近一次新建终端失败的原因 */
+    val errorMessage: String? = null,
 )
 
 internal data class WorkspaceTerminalTab(

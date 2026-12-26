@@ -209,4 +209,4 @@ jobs:
             基于 RikkaHub 源码，包名和签名跟开发版一致，可以直接覆盖安装，数据不丢。
           files: app/build/outputs/apk/release/*.apk
 
-# rebuild marker: 2026-12-26T18:57+08:00 上游 3.4.1 合并完，编译通过，正式版重编
+# rebuild marker: 2026-12-26T19:05+08:00 修 termux 重复依赖后再编

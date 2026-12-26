@@ -1,0 +1,166 @@
+name: Patch 341b
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/patch-341b.yml'
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: merge-341
+          fetch-depth: 0
+
+      - name: Patch RouteActivity
+        run: |
+          python3 - <<'PY'
+          import re
+
+          path = "app/src/main/java/me/rerere/rikkahub/RouteActivity.kt"
+          s = open(path, encoding="utf-8").read()
+
+          def rep(old, new):
+              global s
+              if old not in s:
+                  print("MISSING >>>", old.splitlines()[0][:80])
+                  return
+              s = s.replace(old, new, 1)
+
+          # P1 去掉旧的 toast 包 import（跟 dokar 的同名冲突）
+          s = "\n".join(l for l in s.splitlines() if l not in (
+              "import me.rerere.ui.toast.Toaster",
+              "import me.rerere.ui.toast.rememberToasterState",
+          )) + "\n"
+
+          # P2 旧的 startScreen 块（无 IM 模式）删掉，保留新的
+          rep('''        val startScreen = Screen.Chat(
+                      id = if (readBooleanPreference("create_new_conversation_on_start", true)) {
+                          Uuid.random().toString()
+                      } else {
+                          readStringPreference(
+                              "lastConversationId",
+                              Uuid.random().toString()
+                          ) ?: Uuid.random().toString()
+                      }
+                  )
+                  // IM 模式开关放在 SharedPreferences 里：启动时 Settings 可能还没读完，栈底要同步决定'''.replace("\n        ", "\n").replace("\n            ", "\n"),
+                  "        // IM 模式开关放在 SharedPreferences 里：启动时 Settings 可能还没读完，栈底要同步决定")
+
+          # P3 重复的 onBack
+          rep("                        onBack = { backStack.removeLastOrNull() },\n", "")
+
+          # P4 entry<Screen.Chat> 的 metadata 重复
+          rep('''                            entry<Screen.Chat>(
+                                              metadata = NavDisplay.transitionSpec { fadeIn() togetherWith fadeOut() }
+                                                  + NavDisplay.popTransitionSpec { fadeIn() togetherWith fadeOut() }
+                                              // 经典模式下聊天页是栈底，切换会话用淡入淡出；
+                                              // IM 模式下它是从 Home 推进来的二级页面，宽屏时作为 Home 右侧的详情栏
+                                              metadata = if (imMode) {'''.replace("\n                            ", "\n" * 1 + "                          "),
+                  '''                            entry<Screen.Chat>(
+                                              // 经典模式下聊天页是栈底，切换会话用淡入淡出；
+                                              // IM 模式下它是从 Home 推进来的二级页面，宽屏时作为 Home 右侧的详情栏
+                                              metadata = if (imMode) {'''.replace("\n                            ", "\n" * 1 + "                          "))
+
+          # P5 ChatPage 调用尾巴重复
+          rep('''                                    nodeId = key.nodeId?.let { Uuid.parse(it) }
+                                              )
+                                          }
+
+                                                  nodeId = key.nodeId?.let { Uuid.parse(it) },
+                                                  assistantId = key.assistantId?.let { Uuid.parse(it) },
+                                              )
+                                          }'''.replace("\n                                    ", "\n"),
+                  '''                                    nodeId = key.nodeId?.let { Uuid.parse(it) },
+                                              assistantId = key.assistantId?.let { Uuid.parse(it) },
+                                          )
+                                      }'''.replace("\n                                    ", "\n"))
+
+          # P6 PluginWebView entry 少了右括号
+          rep('''                                    onNavigateBack = { backStack.removeLastOrNull() }
+                                              )
+                                          entry<Screen.SettingMedia> {'''.replace("\n                                    ", "\n"),
+                  '''                                    onNavigateBack = { backStack.removeLastOrNull() }
+                                          )
+                                      }
+
+                                      entry<Screen.SettingMedia> {'''.replace("\n                                    ", "\n"))
+
+          # P7 迁移提示文案重复
+          rep('''                                        text = "v${state.from} → ${state.to}",
+                                                          text = "v${state.from} → v${state.to}",'''.replace("\n                                        ", "\n"),
+                  '''                                        text = "v${state.from} → v${state.to}",'''.replace("\n                                        ", "\n"))
+
+          # P8 类结尾后面混进来的旧 Toaster 尾巴 + 重复的 sealed interface
+          rep('''sealed interface Screen : NavKey {
+                              Toaster(
+                                  state = toastState,
+                                  modifier = Modifier.align(Alignment.TopCenter),
+                              )
+                          }
+                      }
+                  }
+              }
+          }
+
+          const val IM_MODE_PREFERENCE = "im_mode"
+
+          sealed interface Screen : NavKey {'''.replace("\n                    ", "\n" * 1 + "                    "),
+                  '''const val IM_MODE_PREFERENCE = "im_mode"
+
+          sealed interface Screen : NavKey {'''.replace("\n          ", "\n"))
+
+          # P9 Chat 里 nodeId 重复
+          rep("        val nodeId: String? = null\n        val nodeId: String? = null,\n",
+              "        val nodeId: String? = null,\n")
+
+          # P10 SettingMedia 漏了 @Serializable
+          rep("    data class PluginWebView(val pluginId: String, val entryPath: String) : Screen\n    data object SettingMedia : Screen\n",
+              "    data class PluginWebView(val pluginId: String, val entryPath: String) : Screen\n\n    @Serializable\n    data object SettingMedia : Screen\n")
+
+          # P11 Screen 里重复的声明去重（按声明行去重，整块删）
+          idx = s.rindex("sealed interface Screen : NavKey {")
+          head, tail = s[:idx], s[idx:]
+          chunks = tail.split("\n\n")
+          seen = set()
+          kept = []
+          for c in chunks:
+              body = c.strip().splitlines()
+              key = body[-1].strip() if body else ""
+              if key.startswith("data ") and key in seen:
+                  continue
+              if key.startswith("data "):
+                  seen.add(key)
+              kept.append(c)
+          s = head + "\n\n".join(kept)
+
+          # P12 entryProvider 里重复的 entry 块去重
+          for block in [
+              "                            entry<Screen.SettingMcp> {\n                                SettingMcpPage()\n                            }",
+              "                            entry<Screen.SettingDonate> {\n                                SettingDonatePage()\n                            }",
+              "                            entry<Screen.SettingFiles> {\n                                SettingFilesPage()\n                            }",
+              "                            entry<Screen.SettingWeb> {\n                                SettingWebPage()\n                            }",
+          ]:
+              parts = s.split(block)
+              if len(parts) > 2:
+                  s = block.join(parts[:2]) + "".join(parts[2:])
+                  print("dedupe entry:", block.splitlines()[0].strip())
+
+          open(path, "w", encoding="utf-8").write(s)
+          print("patch done, size", len(s))
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "fix: RouteActivity 并集冲突清理（重复的 screen/entry/metadata 去掉）" || true
+          git push origin HEAD:merge-341
+
+# marker 2026-12-26 19:20

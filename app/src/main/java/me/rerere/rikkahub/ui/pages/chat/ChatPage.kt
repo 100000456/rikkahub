@@ -1,5 +1,7 @@
 package me.rerere.rikkahub.ui.pages.chat
 
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler

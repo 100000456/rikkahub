@@ -117,7 +117,6 @@ object ToolUIRegistry {
         WorkflowRunToolUI,
         WorkflowListToolUI,
         WorkflowGetToolUI,
-    ).associateBy { it.toolName }
         PhoneUseToolUI,
     ).plus(MemoryFileToolUI.all).associateBy { it.toolName }
 

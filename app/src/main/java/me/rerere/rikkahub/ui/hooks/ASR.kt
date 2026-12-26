@@ -193,15 +193,15 @@ internal class CustomAsrStateImpl(
                     if (provider.apiKey.isBlank()) return null
                     StepASRController(context, httpClient, provider)
                 }
+
+                is ASRProviderSetting.DeepSeek -> {
+                    if (provider.apiKey.isBlank()) return null
+                    DeepSeekASRController(context, httpClient, provider)
+                }
             }
         } catch (e: Exception) {
             Log.e(ASR_TAG, "createController: 创建 ASRController 失败", e)
             null
-
-            is ASRProviderSetting.DeepSeek -> {
-                if (provider.apiKey.isBlank()) return null
-                DeepSeekASRController(context, httpClient, provider)
-            }
         }
     }
 }

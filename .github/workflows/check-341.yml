@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - '.github/workflows/check-341.yml'
+      - 'ci/trigger-check.txt'
 
 jobs:
   build:
@@ -126,4 +127,4 @@ jobs:
           git commit -m "ci: 341 compile ok" || true
           git push origin HEAD:merge-341 || true
 
-# marker 2026-12-26 19:12 —— 改回 paths 触发（改这个文件就重跑）
+# 改 ci/trigger-check.txt 就能重跑检查

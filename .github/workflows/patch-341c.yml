@@ -1,0 +1,108 @@
+name: Patch 341c
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/patch-341c.yml'
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: merge-341
+          fetch-depth: 0
+
+      - name: Patch datastore + imports
+        run: |
+          python3 - <<'PY'
+          base = "app/src/main/java/me/rerere/rikkahub/"
+
+          # 1) PreferencesStore: 砍掉并集带回来的旧 Settings 定义尾巴（上游已搬到 Settings.kt）
+          p = base + "data/datastore/PreferencesStore.kt"
+          s = open(p, encoding="utf-8").read()
+          idx = s.find("\n@Serializable\ndata class Settings(")
+          if idx != -1:
+              s = s[:idx].rstrip() + "\n"
+              open(p, "w", encoding="utf-8").write(s)
+              print("PreferencesStore trimmed")
+          else:
+              print("PreferencesStore: no Settings block found")
+
+          # 2) Settings.kt: 加回我们那三个安全设置字段
+          p2 = base + "data/datastore/Settings.kt"
+          t = open(p2, encoding="utf-8").read()
+          anchor = "    val sponsorAlertDismissedAt: Int = 0,\n) {"
+          if anchor in t:
+              t = t.replace(anchor,
+                  "    val sponsorAlertDismissedAt: Int = 0,\n"
+                  "\n"
+                  "    // 安全设置：工具调用确认方式那三个开关\n"
+                  "    val forceConfirmToolCalls: Boolean = false,\n"
+                  "    val autoApproveAllTools: Boolean = true,\n"
+                  "    val workflowHeadlessBlockSensitive: Boolean = false,\n"
+                  ") {", 1)
+              open(p2, "w", encoding="utf-8").write(t)
+              print("Settings fields added")
+          else:
+              print("Settings anchor missing")
+
+          def dedupe_imports(src):
+              out = []
+              seen = set()
+              for ln in src.splitlines(keepends=True):
+                  if ln.startswith("import "):
+                      if ln in seen:
+                          continue
+                      seen.add(ln)
+                  out.append(ln)
+              return "".join(out)
+
+          # 3) RouteActivity
+          p3 = base + "RouteActivity.kt"
+          r = open(p3, encoding="utf-8").read()
+
+          r = r.replace(
+              "import com.dokar.sonner.Toaster\nimport com.dokar.sonner.rememberToasterState\n",
+              "import me.rerere.ui.toast.Toaster\nimport me.rerere.ui.toast.rememberToasterState\n")
+
+          old_else = (
+              '            else -> intent.getStringExtra("openVoiceCallConversationId")?.let { Screen.VoiceCall(it) }\n'
+              '                ?: intent.getStringExtra("conversationId")?.let { Screen.Chat(it) }\n'
+              '            else -> mediaCreationDestination(intent)\n'
+          )
+          new_else = (
+              '            else -> intent.getStringExtra("openVoiceCallConversationId")?.let { Screen.VoiceCall(it) }\n'
+              '                ?: mediaCreationDestination(intent)\n'
+          )
+          if old_else in r:
+              r = r.replace(old_else, new_else, 1)
+              print("else fixed")
+          else:
+              print("else block missing")
+
+          r = dedupe_imports(r)
+          open(p3, "w", encoding="utf-8").write(r)
+          print("RouteActivity patched")
+
+          # 4) RikkaHubApp 去重 import
+          p4 = base + "RikkaHubApp.kt"
+          a = open(p4, encoding="utf-8").read()
+          a = dedupe_imports(a)
+          open(p4, "w", encoding="utf-8").write(a)
+          print("RikkaHubApp deduped")
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "fix: 并集残留——PreferencesStore 旧 Settings 尾巴、Settings 加回安全开关、import 去重、else 分支" || true
+          git push origin HEAD:merge-341
+
+# marker 2026-12-26 19:40

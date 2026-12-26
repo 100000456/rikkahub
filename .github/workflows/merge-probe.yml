@@ -1,6 +1,6 @@
 name: Merge Probe
 
-# 一次性侦察：把上游 3.1.1 和我们的 master 合一下，看哪些文件撞车
+# 一次性侦察：把上游 3.4.1 和我们的 master 合一下，看哪些文件撞车
 on:
   workflow_dispatch:
   push:
@@ -32,11 +32,13 @@ jobs:
         run: |
           set +e
           git checkout -B merge-probe
-          BASE=$(git merge-base HEAD 3.1.1)
+          BASE=$(git merge-base HEAD 3.4.1)
           echo "merge-base=$BASE" > .merge-out.txt
-          echo "upstream_ahead=$(git rev-list --count HEAD..3.1.1)" >> .merge-out.txt
-          echo "we_ahead=$(git rev-list --count 3.1.1..HEAD)" >> .merge-out.txt
-          git merge 3.1.1 --no-commit --no-ff >> .merge-out.txt 2>&1
+          echo "upstream_ahead=$(git rev-list --count HEAD..3.4.1)" >> .merge-out.txt
+          echo "we_ahead=$(git rev-list --count 3.4.1..HEAD)" >> .merge-out.txt
+          echo "upstream_changed_files=$(git diff --name-only $BASE 3.4.1 | wc -l)" >> .merge-out.txt
+          echo "our_changed_files=$(git diff --name-only $BASE HEAD | wc -l)" >> .merge-out.txt
+          git merge 3.4.1 --no-commit --no-ff >> .merge-out.txt 2>&1
           echo "EXIT=$?" >> .merge-out.txt
           git diff --name-only --diff-filter=U > .merge-conflicts.txt
           echo "--- conflicted list ---" >> .merge-out.txt
@@ -69,7 +71,10 @@ jobs:
       - name: Dump report back to master
         run: |
           git merge --abort || true
+          git reset --hard HEAD || true
           git checkout master || true
           git add -f .merge-report.txt .merge-conflicts.txt .merge-out.txt || true
-          git commit -m "ci: merge probe report for 3.1.1" || true
+          git commit -m "ci: merge probe report for 3.4.1" || true
           git push origin master || (git pull --rebase origin master && git push origin master) || true
+
+# probe marker: 2026-12-26 17:20

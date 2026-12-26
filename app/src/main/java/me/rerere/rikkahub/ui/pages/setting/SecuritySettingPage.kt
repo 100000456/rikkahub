@@ -50,7 +50,7 @@ fun SecuritySettingPage() {
     }
     val settings by settingsStore.settingsFlow.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    val save: (Settings) -> Unit = { next -> scope.launch { settingsStore.update(next) } }
+    val save: (Settings) -> Unit = { next -> scope.launch { settingsStore.update { next } } }
 
     Scaffold(
         topBar = {

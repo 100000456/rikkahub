@@ -80,13 +80,13 @@ internal fun buildAvatarTool(context: Context, settingsStore: SettingsStore): To
             }
 
             runBlocking {
-                settingsStore.update(
-                    settings = settings.copy(
-                        assistants = settings.assistants.map {
+                settingsStore.update { current ->
+                    current.copy(
+                        assistants = current.assistants.map {
                             if (it.id == target.id) it.copy(avatar = newAvatar) else it
                         }
                     )
-                )
+                }
             }
 
             listOf(

@@ -62,9 +62,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
     }
 
     fun setEnabled(option: LocalToolOption, enabled: Boolean) {
-        vm.updateSettings(
-            settings.copy(
-                assistants = settings.assistants.map { assistant ->
+        vm.updateSettings { current ->
+            current.copy(
+                assistants = current.assistants.map { assistant ->
                     val tools = assistant.localTools
                     when {
                         enabled && !tools.contains(option) ->
@@ -77,7 +77,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     }
                 }
             )
-        )
+        }
     }
 
     Scaffold(

@@ -119,6 +119,8 @@ val repositoryModule = module {
         SecurityAuditRepository(
             get<AppDatabase>().securityAuditDao()
         )
+    }
+
     single {
         DeepSeekMigrator(get(), get(), get(), get())
     }

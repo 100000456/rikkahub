@@ -247,6 +247,29 @@ jobs:
           set -o pipefail
           ./gradlew :app:assembleRelease --stacktrace --init-script ci/selfuse.gradle 2>&1 | tee ci-logs/gradle-release.log
 
+      - name: Collect APKs to fixed names
+        if: success()
+        run: |
+          set -u
+          mkdir -p ci-dist
+          echo "--- all apk under outputs ---"
+          find app/build/outputs/apk -name '*.apk' -print || true
+          SRC=app/build/outputs/apk/github/release
+          if [ -d "$SRC" ]; then
+            find "$SRC" -name '*.apk' -exec cp {} ci-dist/ \;
+          else
+            find app/build/outputs/apk -name '*.apk' -exec cp {} ci-dist/ \;
+          fi
+          cd ci-dist
+          for f in *.apk; do
+            [ -e "$f" ] || continue
+            new=$(echo "$f" | sed 's/-github//g')
+            if [ "$f" != "$new" ]; then mv "$f" "$new"; fi
+          done
+          echo "--- ci-dist ---"
+          ls -la
+          test -n "$(ls -A ci-dist)"
+
       - name: Dump failure info
         if: failure()
         run: |
@@ -270,10 +293,11 @@ jobs:
           tag_name: release-build
           name: Release Build
           prerelease: true
+          overwrite_files: true
           body: |
             自用正式包，来源 commit ${{ github.sha }}
 
             基于 RikkaHub 源码，包名和签名跟开发版一致，可以直接覆盖安装，数据不丢。
-          files: app/build/outputs/apk/release/*.apk
+          files: ci-dist/*.apk
 
-# rebuild marker: 2026-12-28T00:20+08:00 主动消息间隔改秒 + 设置页三行小字，重编正式包
+# rebuild marker: 2026-12-28T00:30+08:00 修上传路径（加了渠道目录后 apk 没被传上去），重编正式包

@@ -94,6 +94,49 @@ jobs:
           git commit -m "语音识别：新建列表补上硅基流动" || true
           git push origin HEAD:master || (git pull --rebase origin master && git push origin HEAD:master)
 
+      - name: Patch proactive seconds and setting descriptions
+        run: |
+          set -u
+          python3 - <<'PY_EOF'
+          service = 'app/src/main/java/me/rerere/rikkahub/data/service/ProactiveMessageService.kt'
+          src = open(service, encoding='utf-8').read()
+          pairs = [
+              ('val min = setting.minIntervalMinutes.coerceAtLeast(1)', 'val min = setting.minIntervalSeconds.coerceAtLeast(5)'),
+              ('val max = setting.maxIntervalMinutes.coerceAtLeast(min)', 'val max = setting.maxIntervalSeconds.coerceAtLeast(min)'),
+              ('val minutes = if (max <= min) min else Random.nextInt(min, max + 1)', 'val seconds = if (max <= min) min else Random.nextInt(min, max + 1)'),
+              ('return System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(minutes.toLong())', 'return System.currentTimeMillis() + seconds * 1000L'),
+              ('val minGapMs = setting.minIntervalMinutes.coerceAtLeast(1) * 60_000L', 'val minGapMs = setting.minIntervalSeconds.coerceAtLeast(5) * 1000L'),
+          ]
+          for old, new in pairs:
+              if old in src:
+                  src = src.replace(old, new)
+                  print('service patched:', old[:40])
+              else:
+                  print('service skip:', old[:40])
+          open(service, 'w', encoding='utf-8').write(src)
+
+          page = 'app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingPage.kt'
+          src = open(page, encoding='utf-8').read()
+          texts = [
+              ('到点自己冒出来找你，几个点你定', '在设定的时间或间隔，由 AI 主动发来一条消息'),
+              ('装插件给我加新本事，装了就能在这管', '管理已安装的插件，可为 AI 增加额外工具与页面'),
+              ('到点或者连上某个网络，自己干活', '满足触发条件时自动执行的一组操作'),
+          ]
+          for old, new in texts:
+              if old in src:
+                  src = src.replace(old, new)
+                  print('page patched:', old[:20])
+              else:
+                  print('page skip:', old[:20])
+          open(page, 'w', encoding='utf-8').write(src)
+          PY_EOF
+          git diff --stat || true
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "主动消息间隔按秒算；设置页三行小字改成官方简述" || true
+          git push origin HEAD:master || (git pull --rebase origin master && git push origin HEAD:master)
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
@@ -233,4 +276,4 @@ jobs:
             基于 RikkaHub 源码，包名和签名跟开发版一致，可以直接覆盖安装，数据不丢。
           files: app/build/outputs/apk/release/*.apk
 
-# rebuild marker: 2026-12-27T23:45+08:00 加上 ElevenLabs 地址 /v1 重复的修复，重编正式包
+# rebuild marker: 2026-12-28T00:20+08:00 主动消息间隔改秒 + 设置页三行小字，重编正式包

@@ -10,8 +10,12 @@ import kotlinx.serialization.json.Json
 @Serializable
 data class ProactiveMessageSetting(
     val enabled: Boolean = false,
+    /** 老字段，按分钟记的，只为了旧数据能读回来；现在都走下面的秒 */
     val minIntervalMinutes: Int = 30,
     val maxIntervalMinutes: Int = 90,
+    /** 间隔按秒算 */
+    val minIntervalSeconds: Int = 1800,
+    val maxIntervalSeconds: Int = 5400,
     val assistantId: String = "",
     val jumpIdleThresholdMinutes: Int = 120,
     /** true = 按她定的时间点冒头；false = 在最短/最长间隔里随机挑一个点 */
@@ -52,8 +56,21 @@ object ProactiveMessageStore {
             runCatching { json.decodeFromString(ProactiveMessageSetting.serializer(), raw) }
                 .getOrDefault(ProactiveMessageSetting())
         }
-        _setting.value = parsed
-        return parsed
+        // 旧数据里存的是分钟，秒还是默认值的话把它换成秒
+        val migrated = if (
+            parsed.minIntervalSeconds == 1800 &&
+            parsed.maxIntervalSeconds == 5400 &&
+            (parsed.minIntervalMinutes != 30 || parsed.maxIntervalMinutes != 90)
+        ) {
+            parsed.copy(
+                minIntervalSeconds = parsed.minIntervalMinutes.coerceAtLeast(1) * 60,
+                maxIntervalSeconds = parsed.maxIntervalMinutes.coerceAtLeast(1) * 60,
+            )
+        } else {
+            parsed
+        }
+        _setting.value = migrated
+        return migrated
     }
 
     fun save(context: Context, setting: ProactiveMessageSetting) {

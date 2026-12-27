@@ -138,21 +138,45 @@ class LocalTools(
         }
         if (options.contains(LocalToolOption.Alarm)) {
             tools.add(alarmTool)
+        }
+        // 旧的 Alarm 开关一并管着定时器，老设置有 Alarm 的照样能用定时器
+        if (options.contains(LocalToolOption.Timer) || options.contains(LocalToolOption.Alarm)) {
             tools.add(timerTool)
         }
-        if (options.contains(LocalToolOption.SystemTools)) {
+
+        // 旧的 SystemTools / DeviceInfo 两个大开关，拆成了下面这些小开关；
+        // 老设置里还留着大开关的，当成全开。
+        val sysLegacy = options.contains(LocalToolOption.SystemTools)
+        if (sysLegacy || options.contains(LocalToolOption.Torch)) {
             tools.add(torchTool)
+        }
+        if (sysLegacy || options.contains(LocalToolOption.Volume)) {
             tools.add(getVolumeTool)
             tools.add(setVolumeTool)
+        }
+        if (sysLegacy || options.contains(LocalToolOption.Brightness)) {
             tools.add(getBrightnessTool)
             tools.add(setBrightnessTool)
+        }
+        if (sysLegacy || options.contains(LocalToolOption.Vibrate)) {
             tools.add(vibrateTool)
+        }
+        if (sysLegacy || options.contains(LocalToolOption.BatteryInfo)) {
             tools.add(batteryTool)
+        }
+        if (sysLegacy || options.contains(LocalToolOption.StorageInfo)) {
             tools.add(storageInfoTool)
+        }
+        if (sysLegacy || options.contains(LocalToolOption.Toast)) {
             tools.add(toastTool)
+        }
+        if (sysLegacy || options.contains(LocalToolOption.WakeScreen)) {
             tools.add(wakeScreenTool)
+        }
+        if (sysLegacy || options.contains(LocalToolOption.Wallpaper)) {
             tools.add(buildSetWallpaperTool(context))
         }
+
         if (options.contains(LocalToolOption.Sms)) {
             tools.add(smsTool)
         }
@@ -177,9 +201,14 @@ class LocalTools(
         if (options.contains(LocalToolOption.AppControl)) {
             tools.add(appSwitchTool)
         }
-        if (options.contains(LocalToolOption.DeviceInfo)) {
+        val deviceLegacy = options.contains(LocalToolOption.DeviceInfo)
+        if (deviceLegacy || options.contains(LocalToolOption.WifiInfo)) {
             tools.add(wifiInfoTool)
+        }
+        if (deviceLegacy || options.contains(LocalToolOption.TelephonyInfo)) {
             tools.add(telephonyInfoTool)
+        }
+        if (deviceLegacy || options.contains(LocalToolOption.AppUsage)) {
             tools.add(appUsageTool)
         }
         if (options.contains(LocalToolOption.Gadgetbridge)) {

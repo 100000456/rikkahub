@@ -292,7 +292,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                     item(
                         onClick = { navController.navigate(Screen.SettingProactiveMessage) },
                         leadingContent = { Icon(HugeIcons.WavingHand01, null) },
-                        supportingContent = { Text("到点自己冒出来找你，几个点你定") },
+                        supportingContent = { Text("在设定的时间或间隔，由 AI 主动发来一条消息") },
                         headlineContent = { Text("主动消息") },
                     )
                     item(
@@ -316,13 +316,13 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                     item(
                         onClick = { navController.navigate(Screen.SettingPlugins) },
                         leadingContent = { Icon(HugeIcons.Puzzle, null) },
-                        supportingContent = { Text("装插件给我加新本事，装了就能在这管") },
+                        supportingContent = { Text("管理已安装的插件，可为 AI 增加额外工具与页面") },
                         headlineContent = { Text("插件") },
                     )
                     item(
                         onClick = { navController.navigate(Screen.Workflows) },
                         leadingContent = { Icon(HugeIcons.Book03, null) },
-                        supportingContent = { Text("到点或者连上某个网络，自己干活") },
+                        supportingContent = { Text("满足触发条件时自动执行的一组操作") },
                         headlineContent = { Text("工作流") },
                     )
                 }

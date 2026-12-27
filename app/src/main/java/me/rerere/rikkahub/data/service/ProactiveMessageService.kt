@@ -158,10 +158,10 @@ object ProactiveMessageScheduler {
                 .filter { it > System.currentTimeMillis() }
             return candidates.minOrNull()
         }
-        val min = setting.minIntervalMinutes.coerceAtLeast(1)
-        val max = setting.maxIntervalMinutes.coerceAtLeast(min)
-        val minutes = if (max <= min) min else Random.nextInt(min, max + 1)
-        return System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(minutes.toLong())
+        val min = setting.minIntervalSeconds.coerceAtLeast(5)
+        val max = setting.maxIntervalSeconds.coerceAtLeast(min)
+        val seconds = if (max <= min) min else Random.nextInt(min, max + 1)
+        return System.currentTimeMillis() + seconds * 1000L
     }
 
     /** "21:40" → 今天或明天那个点的毫秒时间戳；解析不了就返回 null。 */
@@ -306,7 +306,7 @@ class ProactiveMessageTriggerService : Service(), KoinComponent {
         // 固定时间点模式下两个点可能靠得近，不能用间隔去当去重标准
         if (!force && !setting.useFixedTimes) {
             val lastTrigger = runtimePrefs.getLong(ProactiveMessageScheduler.KEY_LAST_TRIGGER, 0L)
-            val minGapMs = setting.minIntervalMinutes.coerceAtLeast(1) * 60_000L
+            val minGapMs = setting.minIntervalSeconds.coerceAtLeast(5) * 1000L
             if (lastTrigger > 0L && System.currentTimeMillis() - lastTrigger < minGapMs / 2) {
                 Log.d(TAG, "duplicated trigger, skip")
                 return

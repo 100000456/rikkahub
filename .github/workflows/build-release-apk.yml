@@ -233,4 +233,4 @@ jobs:
             基于 RikkaHub 源码，包名和签名跟开发版一致，可以直接覆盖安装，数据不丢。
           files: app/build/outputs/apk/release/*.apk
 
-# rebuild marker: 2026-12-27T23:20+08:00 系统工具页重做（一格一卡+说明+权限状态），工具开关拆细，重编正式包
+# rebuild marker: 2026-12-27T23:45+08:00 加上 ElevenLabs 地址 /v1 重复的修复，重编正式包

@@ -1,15 +1,15 @@
 package me.rerere.rikkahub.ui.pages.setting
 
 import android.app.TimePickerDialog
-import android.content.Intent
 import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -17,9 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -58,16 +59,35 @@ fun ProactiveMessageSection(modifier: Modifier = Modifier) {
     fun persistAndFireIfTurnedOn(prevEnabled: Boolean, next: ProactiveMessageSetting) {
         persist(next)
         if (next.enabled && !prevEnabled) {
-            // 跟橘瓣一样：开了先立刻说一句，不然要干等一两个小时，像个摆件
+            // 开了先立刻说一句，不然要干等很久，像个摆件
             ProactiveMessageScheduler.triggerNow(context, next)
         }
     }
 
-    var minValue by remember(setting.minIntervalMinutes) {
-        mutableFloatStateOf(setting.minIntervalMinutes.toFloat())
+    var minText by remember(setting.minIntervalSeconds) {
+        mutableStateOf(setting.minIntervalSeconds.toString())
     }
-    var maxValue by remember(setting.maxIntervalMinutes) {
-        mutableFloatStateOf(setting.maxIntervalMinutes.toFloat())
+    var maxText by remember(setting.maxIntervalSeconds) {
+        mutableStateOf(setting.maxIntervalSeconds.toString())
+    }
+
+    fun saveMin() {
+        val value = (minText.toIntOrNull() ?: return).coerceAtLeast(5)
+        persist(
+            setting.copy(
+                minIntervalSeconds = value,
+                maxIntervalSeconds = setting.maxIntervalSeconds.coerceAtLeast(value),
+            )
+        )
+    }
+
+    fun saveMax() {
+        val value = (maxText.toIntOrNull() ?: return).coerceAtLeast(5)
+        persist(
+            setting.copy(
+                maxIntervalSeconds = value.coerceAtLeast(setting.minIntervalSeconds),
+            )
+        )
     }
 
     Column(
@@ -137,15 +157,15 @@ fun ProactiveMessageSection(modifier: Modifier = Modifier) {
                                 setting.copy(
                                     useFixedTimes = true,
                                     // 固定时间点不看间隔，把闸门放松，免得两个点靠得近被当成重复
-                                    minIntervalMinutes = 5,
-                                    maxIntervalMinutes = setting.maxIntervalMinutes.coerceAtLeast(5),
+                                    minIntervalSeconds = 300,
+                                    maxIntervalSeconds = setting.maxIntervalSeconds.coerceAtLeast(300),
                                     fixedTimes = setting.fixedTimes.ifEmpty { listOf("12:30", "21:00") }
                                 )
                             } else {
                                 setting.copy(
                                     useFixedTimes = false,
-                                    minIntervalMinutes = 30,
-                                    maxIntervalMinutes = setting.maxIntervalMinutes.coerceAtLeast(30)
+                                    minIntervalSeconds = 1800,
+                                    maxIntervalSeconds = setting.maxIntervalSeconds.coerceAtLeast(1800)
                                 )
                             }
                             persist(next)
@@ -215,45 +235,46 @@ fun ProactiveMessageSection(modifier: Modifier = Modifier) {
             }
         } else {
             CardGroup(
-                title = { Text("间隔") },
+                title = { Text("间隔（秒）") },
             ) {
                 item(
-                    headlineContent = { Text("最短间隔 ${minValue.toInt()} 分钟") },
+                    headlineContent = { Text("最短间隔") },
                     supportingContent = {
-                        Slider(
-                            value = minValue,
-                            onValueChange = { minValue = it },
-                            valueRange = 5f..180f,
-                            steps = 34,
-                            onValueChangeFinished = {
-                                persist(
-                                    setting.copy(
-                                        minIntervalMinutes = minValue.toInt().coerceAtLeast(5),
-                                        maxIntervalMinutes = setting.maxIntervalMinutes
-                                            .coerceAtLeast(minValue.toInt())
-                                    )
-                                )
-                            }
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            OutlinedTextField(
+                                value = minText,
+                                onValueChange = { text ->
+                                    minText = text.filter { it.isDigit() }.take(6)
+                                },
+                                singleLine = true,
+                                modifier = Modifier.weight(1f),
+                                placeholder = { Text("1800") },
+                            )
+                            TextButton(onClick = { saveMin() }) { Text("存") }
+                        }
                     }
                 )
                 item(
-                    headlineContent = { Text("最长间隔 ${maxValue.toInt()} 分钟") },
+                    headlineContent = { Text("最长间隔") },
                     supportingContent = {
-                        Slider(
-                            value = maxValue,
-                            onValueChange = { maxValue = it },
-                            valueRange = 10f..360f,
-                            steps = 69,
-                            onValueChangeFinished = {
-                                persist(
-                                    setting.copy(
-                                        maxIntervalMinutes = maxValue.toInt()
-                                            .coerceAtLeast(setting.minIntervalMinutes)
-                                    )
-                                )
-                            }
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            OutlinedTextField(
+                                value = maxText,
+                                onValueChange = { text ->
+                                    maxText = text.filter { it.isDigit() }.take(6)
+                                },
+                                singleLine = true,
+                                modifier = Modifier.weight(1f),
+                                placeholder = { Text("5400") },
+                            )
+                            TextButton(onClick = { saveMax() }) { Text("存") }
+                        }
                     }
                 )
             }

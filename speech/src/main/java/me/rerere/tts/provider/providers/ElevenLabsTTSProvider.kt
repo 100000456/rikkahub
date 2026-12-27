@@ -24,24 +24,39 @@ class ElevenLabsTTSProvider : TTSProvider<TTSProviderSetting.ElevenLabs> {
         .readTimeout(120, TimeUnit.SECONDS)
         .build()
 
+    /**
+     * 地址拼接。橘瓣那边填的地址自带 /v1（https://api.elevenlabs.io/v1），
+     * 这里再硬拼一个 /v1 就变成 /v1/v1/... 返回 404。
+     * 所以地址末尾已经有 /v1 就不再补。
+     */
+    private fun buildUrl(baseUrl: String, voiceId: String): String {
+        val base = baseUrl.trim().trimEnd('/')
+        val root = if (base.endsWith("/v1")) base else "$base/v1"
+        return "$root/text-to-speech/$voiceId?output_format=mp3_44100_128"
+    }
+
     override fun generateSpeech(
         context: Context,
         providerSetting: TTSProviderSetting.ElevenLabs,
         request: TTSRequest
     ): Flow<AudioChunk> = flow {
+        val stability = providerSetting.stability.coerceIn(0f, 1f)
+        val similarityBoost = providerSetting.similarityBoost.coerceIn(0f, 1f)
+
         val requestBody = JSONObject().apply {
             put("text", request.text)
             put("model_id", providerSetting.model)
             put("voice_settings", JSONObject().apply {
-                put("stability", providerSetting.stability.toDouble())
-                put("similarity_boost", providerSetting.similarityBoost.toDouble())
+                put("stability", stability.toDouble())
+                put("similarity_boost", similarityBoost.toDouble())
             })
         }
 
-        Log.i(TAG, "generateSpeech: model=${providerSetting.model}, voiceId=${providerSetting.voiceId}")
+        val url = buildUrl(providerSetting.baseUrl, providerSetting.voiceId)
+        Log.i(TAG, "generateSpeech: url=$url, model=${providerSetting.model}")
 
         val httpRequest = Request.Builder()
-            .url("${providerSetting.baseUrl}/v1/text-to-speech/${providerSetting.voiceId}?output_format=mp3_44100_128")
+            .url(url)
             .addHeader("xi-api-key", providerSetting.apiKey)
             .addHeader("Content-Type", "application/json")
             .post(requestBody.toString().toRequestBody("application/json".toMediaType()))
@@ -50,9 +65,8 @@ class ElevenLabsTTSProvider : TTSProvider<TTSProviderSetting.ElevenLabs> {
         val response = httpClient.newCall(httpRequest).execute()
 
         if (!response.isSuccessful) {
-            val errorBody = response.body?.string()
-            Log.e(TAG, "generateSpeech: ${response.code} ${response.message}")
-            Log.e(TAG, "generateSpeech: $errorBody")
+            val errorBody = runCatching { response.body?.string() }.getOrNull()
+            Log.e(TAG, "generateSpeech: ${response.code} ${response.message} $errorBody")
             throw TTSProviderException(
                 message = "ElevenLabs TTS request failed: ${response.code} ${response.message}",
                 statusCode = response.code

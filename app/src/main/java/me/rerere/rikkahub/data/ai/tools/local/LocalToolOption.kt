@@ -38,8 +38,49 @@ sealed class LocalToolOption {
     data object Alarm : LocalToolOption()
 
     @Serializable
+    @SerialName("timer")
+    data object Timer : LocalToolOption()
+
+    /** 旧包里一个开关管一堆工具的，留着只为了老设置能读回来 */
+    @Serializable
     @SerialName("system_tools")
     data object SystemTools : LocalToolOption()
+
+    @Serializable
+    @SerialName("torch")
+    data object Torch : LocalToolOption()
+
+    @Serializable
+    @SerialName("volume")
+    data object Volume : LocalToolOption()
+
+    @Serializable
+    @SerialName("brightness")
+    data object Brightness : LocalToolOption()
+
+    @Serializable
+    @SerialName("vibrate")
+    data object Vibrate : LocalToolOption()
+
+    @Serializable
+    @SerialName("battery_info")
+    data object BatteryInfo : LocalToolOption()
+
+    @Serializable
+    @SerialName("storage_info")
+    data object StorageInfo : LocalToolOption()
+
+    @Serializable
+    @SerialName("toast")
+    data object Toast : LocalToolOption()
+
+    @Serializable
+    @SerialName("wake_screen")
+    data object WakeScreen : LocalToolOption()
+
+    @Serializable
+    @SerialName("wallpaper")
+    data object Wallpaper : LocalToolOption()
 
     @Serializable
     @SerialName("sms")
@@ -73,9 +114,22 @@ sealed class LocalToolOption {
     @SerialName("app_control")
     data object AppControl : LocalToolOption()
 
+    /** 旧包里 wifi / 电话 / 应用使用 三个工具挤在一起的那个开关 */
     @Serializable
     @SerialName("device_info")
     data object DeviceInfo : LocalToolOption()
+
+    @Serializable
+    @SerialName("wifi_info")
+    data object WifiInfo : LocalToolOption()
+
+    @Serializable
+    @SerialName("telephony_info")
+    data object TelephonyInfo : LocalToolOption()
+
+    @Serializable
+    @SerialName("app_usage")
+    data object AppUsage : LocalToolOption()
 
     @Serializable
     @SerialName("gadgetbridge")
@@ -108,6 +162,8 @@ sealed class LocalToolOption {
     @Serializable
     @SerialName("voice_call")
     data object VoiceCall : LocalToolOption()
+
+    @Serializable
     @SerialName("chart_display")
     data object ChartDisplay : LocalToolOption()
 

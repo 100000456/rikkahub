@@ -251,24 +251,28 @@ jobs:
         if: success()
         run: |
           set -u
+          rm -rf ci-dist
           mkdir -p ci-dist
           echo "--- all apk under outputs ---"
-          find app/build/outputs/apk -name '*.apk' -print || true
+          find app/build/outputs -name '*.apk' -print 2>/dev/null || true
           SRC=app/build/outputs/apk/github/release
           if [ -d "$SRC" ]; then
             find "$SRC" -name '*.apk' -exec cp {} ci-dist/ \;
           else
-            find app/build/outputs/apk -name '*.apk' -exec cp {} ci-dist/ \;
+            find app/build/outputs -name '*.apk' -exec cp {} ci-dist/ \;
           fi
-          cd ci-dist
-          for f in *.apk; do
+          for f in ci-dist/*.apk; do
             [ -e "$f" ] || continue
-            new=$(echo "$f" | sed 's/-github//g')
-            if [ "$f" != "$new" ]; then mv "$f" "$new"; fi
+            base=$(basename "$f")
+            new=$(echo "$base" | sed 's/-github//g')
+            if [ "$base" != "$new" ]; then mv "ci-dist/$base" "ci-dist/$new"; fi
           done
           echo "--- ci-dist ---"
-          ls -la
-          test -n "$(ls -A ci-dist)"
+          ls -la ci-dist
+          if [ -z "$(ls -A ci-dist)" ]; then
+            echo "NO APK FOUND"
+            exit 1
+          fi
 
       - name: Dump failure info
         if: failure()
@@ -300,4 +304,4 @@ jobs:
             基于 RikkaHub 源码，包名和签名跟开发版一致，可以直接覆盖安装，数据不丢。
           files: ci-dist/*.apk
 
-# rebuild marker: 2026-12-28T00:30+08:00 修上传路径（加了渠道目录后 apk 没被传上去），重编正式包
+# rebuild marker: 2026-12-28T22:05+08:00 修收集 apk 那步的路径写法（cd 后还按 ci-dist 找，空目录直接挂了），重编正式包

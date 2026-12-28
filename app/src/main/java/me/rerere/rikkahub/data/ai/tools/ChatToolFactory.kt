@@ -108,7 +108,18 @@ class ChatToolFactory(
         // 文件放在本机, 只有本地 Rootfs 挂载了 /tool_outputs, 远程工作区同样读不到
         val canReadToolOutputs = workspaceTools.isNotEmpty() &&
             assistant.workspaceId?.let { workspaceRepository.getById(it.toString()) }?.capabilities()?.rootfs == true
-        return if (canReadToolOutputs) tools.map(::withOutputTruncation) else tools
+        val approved = applyApprovalPolicy(tools, settings)
+        return if (canReadToolOutputs) approved.map(::withOutputTruncation) else approved
+    }
+
+    /**
+     * 安全设置里那两个开关在这里才算真的生效：
+     * 自动批准所有工具 → 一律不需要确认；强制确认 → 每次都得点一下。
+     */
+    private fun applyApprovalPolicy(tools: List<Tool>, settings: Settings): List<Tool> = when {
+        settings.autoApproveAllTools -> tools.map { it.copy(needsApproval = { false }) }
+        settings.forceConfirmToolCalls -> tools.map { it.copy(needsApproval = { true }) }
+        else -> tools
     }
 
     private fun withOutputTruncation(tool: Tool): Tool {

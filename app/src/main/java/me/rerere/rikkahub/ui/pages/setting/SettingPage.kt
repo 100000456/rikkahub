@@ -40,7 +40,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -299,7 +303,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingSecurity) },
-                        leadingContent = { CardGroupEmojiIcon("🛡", containerColor = containerColor, contentColor = contentColor) },
+                        leadingContent = { CardGroupIcon(ShieldOutlineIcon, containerColor = containerColor, contentColor = contentColor) },
                         headlineContent = { Text("安全设置") },
                         supportingContent = { Text("工具调用的确认方式") },
                     )
@@ -584,19 +588,28 @@ private fun QQGroupBottomSheet(onDismiss: () -> Unit) {
     }
 }
 
-// 跟 CardGroupIcon 一样的圆底，用来放 emoji 图标
-@Composable
-private fun CardGroupEmojiIcon(
-    emoji: String,
-    containerColor: Color,
-    contentColor: Color,
-) {
-    Box(
-        modifier = Modifier
-            .size(40.dp)
-            .background(containerColor, CircleShape),
-        contentAlignment = Alignment.Center,
+
+// 盾牌轮廓图标，跟其他图标一样跟着主题色走
+private val ShieldOutlineIcon: ImageVector = ImageVector.Builder(
+    name = "ShieldOutline",
+    defaultWidth = 24.dp,
+    defaultHeight = 24.dp,
+    viewportWidth = 24f,
+    viewportHeight = 24f,
+).apply {
+    path(
+        fill = null,
+        stroke = SolidColor(Color.Black),
+        strokeLineWidth = 1.7f,
+        strokeLineCap = StrokeCap.Round,
+        strokeLineJoin = StrokeJoin.Round,
     ) {
-        Text(text = emoji, style = MaterialTheme.typography.titleLarge, color = contentColor)
+        moveTo(12f, 3f)
+        lineTo(5f, 5.6f)
+        verticalLineTo(11.4f)
+        curveTo(5f, 15.6f, 7.9f, 19.2f, 12f, 20.8f)
+        curveTo(16.1f, 19.2f, 19f, 15.6f, 19f, 11.4f)
+        verticalLineTo(5.6f)
+        close()
     }
-}
+}.build()

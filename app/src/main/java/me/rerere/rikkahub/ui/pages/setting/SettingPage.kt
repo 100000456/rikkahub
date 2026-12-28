@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -38,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -285,43 +287,43 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingSystemTools) },
-                        leadingContent = { Icon(HugeIcons.Settings03, null) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Settings03, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text("通知、短信、相机、音乐这些，开一次全局生效") },
                         headlineContent = { Text("系统工具") },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingProactiveMessage) },
-                        leadingContent = { Icon(HugeIcons.WavingHand01, null) },
+                        leadingContent = { CardGroupIcon(HugeIcons.WavingHand01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text("在设定的时间或间隔，由 AI 主动发来一条消息") },
                         headlineContent = { Text("主动消息") },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingSecurity) },
-                        leadingContent = { Text("🛡") },
+                        leadingContent = { CardGroupEmojiIcon("🛡", containerColor = containerColor, contentColor = contentColor) },
                         headlineContent = { Text("安全设置") },
                         supportingContent = { Text("工具调用的确认方式") },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingQqBot) },
-                        leadingContent = { Icon(HugeIcons.Message01, null) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Message01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text("填 AppID 和密钥，用 QQ 私聊跟 AI 说话") },
                         headlineContent = { Text("QQ Bot") },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingWeixinBot) },
-                        leadingContent = { Icon(HugeIcons.MessageMultiple01, null) },
+                        leadingContent = { CardGroupIcon(HugeIcons.MessageMultiple01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text("扫码登录，用微信收发消息") },
                         headlineContent = { Text("微信 Bot") },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingPlugins) },
-                        leadingContent = { Icon(HugeIcons.Puzzle, null) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Puzzle, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text("管理已安装的插件，可为 AI 增加额外工具与页面") },
                         headlineContent = { Text("插件") },
                     )
                     item(
                         onClick = { navController.navigate(Screen.Workflows) },
-                        leadingContent = { Icon(HugeIcons.Book03, null) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Book03, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text("满足触发条件时自动执行的一组操作") },
                         headlineContent = { Text("工作流") },
                     )
@@ -579,5 +581,22 @@ private fun QQGroupBottomSheet(onDismiss: () -> Unit) {
                 }
             }
         }
+    }
+}
+
+// 跟 CardGroupIcon 一样的圆底，用来放 emoji 图标
+@Composable
+private fun CardGroupEmojiIcon(
+    emoji: String,
+    containerColor: Color,
+    contentColor: Color,
+) {
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .background(containerColor, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text = emoji, style = MaterialTheme.typography.titleLarge, color = contentColor)
     }
 }

@@ -30,13 +30,20 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.rerere.rikkahub.data.ai.tools.local.LocalToolOption
 import me.rerere.rikkahub.ui.components.nav.BackButton
@@ -333,6 +340,17 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
+    // 从系统授权页回来重算一遍权限状态，不然看到的一直是进页那会儿的旧值
+    var permTick by remember { mutableStateOf(0) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) permTick++
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
     fun isEnabled(option: LocalToolOption): Boolean {
         val assistants = settings.assistants
         if (assistants.isEmpty()) return false
@@ -385,6 +403,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     row = row,
                     enabled = isEnabled(row.option),
                     onToggle = { setEnabled(row.option, it) },
+                    permTick = permTick,
                 )
             }
 
@@ -405,9 +424,10 @@ private fun ToolBlock(
     row: ToolRow,
     enabled: Boolean,
     onToggle: (Boolean) -> Unit,
+    permTick: Int,
 ) {
     val context = LocalContext.current
-    val perm = row.perm?.let { permCheck(it, context) }
+    val perm = row.perm?.let { kind -> remember(permTick, kind) { permCheck(kind, context) } }
 
     Column(
         modifier = Modifier.padding(horizontal = 8.dp),

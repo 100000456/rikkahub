@@ -14,6 +14,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -24,6 +25,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import me.rerere.rikkahub.data.datastore.ProactiveMessageSetting
 import me.rerere.rikkahub.data.datastore.ProactiveMessageStore
 import me.rerere.rikkahub.data.service.FloatingBubbleService
@@ -37,9 +41,25 @@ import java.util.Locale
 fun ProactiveMessageSection(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val setting by ProactiveMessageStore.setting.collectAsState()
-    val hasOverlayPermission = remember {
-        android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.M ||
-            android.provider.Settings.canDrawOverlays(context)
+    // 从系统授权页回来要重新查一遍，不然 remember 里存的是进页那会儿的旧值，给了权限还一直往设置页跳
+    var hasOverlayPermission by remember { mutableStateOf(overlayGranted(context)) }
+    // 点开关被拦下去授权，回来就自动把开关打开，不用再点一次
+    var pendingOverlayEnable by remember { mutableStateOf(false) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                hasOverlayPermission = overlayGranted(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(hasOverlayPermission) {
+        if (hasOverlayPermission && pendingOverlayEnable) {
+            pendingOverlayEnable = false
+            ProactiveMessageStore.save(context, setting.copy(floatingBubbleEnabled = true))
+        }
     }
 
     // 进页先把存的那份读回来，不然重启后会显示成默认值
@@ -122,6 +142,7 @@ fun ProactiveMessageSection(modifier: Modifier = Modifier) {
                         checked = setting.floatingBubbleEnabled,
                         onCheckedChange = { on ->
                             if (on && !hasOverlayPermission) {
+                                pendingOverlayEnable = true
                                 runCatching {
                                     context.startActivity(
                                         Intent(
@@ -330,3 +351,7 @@ private fun nextTriggerText(): String {
     val formatter = SimpleDateFormat("M月d日 HH:mm", Locale.getDefault())
     return formatter.format(Date(next))
 }
+
+private fun overlayGranted(context: Context): Boolean =
+    android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.M ||
+        android.provider.Settings.canDrawOverlays(context)

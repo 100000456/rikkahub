@@ -1,0 +1,72 @@
+name: Merge 3.5.1 Union
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/merge-351.yml'
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: master
+
+      - name: git setup
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git remote add upstream https://github.com/rikkahub/rikkahub.git || true
+          git fetch upstream --tags --prune
+          git rev-parse 3.5.1
+
+      - name: Merge 3.5.1
+        run: |
+          set +e
+          git checkout -B merge-351
+          git merge 3.5.1 --no-commit --no-ff
+          echo "merge_exit=$?"
+
+      - name: Resolve (union)
+        run: python3 ci/union_merge.py
+
+      - name: Drop upstream workflow changes
+        run: |
+          set +e
+          git checkout master -- .github/workflows
+          git ls-tree -r --name-only master .github/workflows | sort > /tmp/keep.txt
+          find .github/workflows -type f | sed 's#^\./##' | sort > /tmp/have.txt
+          comm -13 /tmp/keep.txt /tmp/have.txt > /tmp/extra.txt
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            git rm -f -- "$f" || rm -f "$f"
+          done < /tmp/extra.txt
+          git add -A .github/workflows
+
+      - name: Commit
+        run: |
+          git add -A
+          git commit -m "merge: 上游 3.5.1（冲突文件按并集自动解）" || echo "nothing"
+          git log --oneline -2
+
+      - name: Push branch
+        run: git push -f origin merge-351
+
+      - name: Dump failure
+        if: failure()
+        run: |
+          set +e
+          git merge --abort 2>/dev/null
+          git checkout -f master 2>/dev/null
+          DATE=$(date -u +%FT%TZ)
+          echo "merge-351 failed at $DATE" > .ci-failure-merge351.txt
+          git add -f .ci-failure-merge351.txt
+          git commit -m "ci: merge-351 failure dump" || true
+          git push origin HEAD:master || true
+
+# marker 2026-12-31 12:3x

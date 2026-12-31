@@ -69,4 +69,4 @@ jobs:
           git commit -m "ci: merge-351 failure dump" || true
           git push origin HEAD:master || true
 
-# marker 2026-12-31 12:3x
+# marker 2026-12-31 12:35 retrigger so branch picks up check-351.yml

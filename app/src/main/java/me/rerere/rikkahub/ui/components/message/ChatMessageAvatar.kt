@@ -60,8 +60,11 @@ fun ChatMessageAssistantAvatar(
     modifier: Modifier = Modifier,
 ) {
     val settings = LocalSettings.current
-    val showIcon = settings.displaySetting.showModelIcon
     val useAssistantAvatar = assistant?.useAssistantAvatar == true
+    // 助手那边开了"使用助手头像"就认这个开关：直接显示助手头像和名字，
+    // 不用她再跑去 显示设置 里把"显示模型图标/显示模型名称"也打开
+    val showIcon = settings.displaySetting.showModelIcon || useAssistantAvatar
+    val showName = settings.displaySetting.showModelName || useAssistantAvatar
     if (message.role == MessageRole.ASSISTANT && (model != null || useAssistantAvatar)) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -82,7 +85,7 @@ fun ChatMessageAssistantAvatar(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    if (settings.displaySetting.showModelName) {
+                    if (showName) {
                         Text(
                             text = assistant.name.ifEmpty { stringResource(R.string.assistant_page_default_assistant) },
                             style = MaterialTheme.typography.labelLargeEmphasized,
